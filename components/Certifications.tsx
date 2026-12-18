@@ -60,9 +60,19 @@ export function Certifications() {
     <section
       id="certifications"
       ref={sectionRef}
-      className="scroll-mt-20 border-b border-[#E5E7EB] py-20 sm:py-24"
+      className="relative scroll-mt-20 border-b border-[#E5E7EB]/70 bg-[#FAF9F6] py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+      {/* Ultra-faint dot texture behind header */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-40 [mask-image:linear-gradient(to_bottom,#000_25%,transparent_100%)]"
+        style={{
+          backgroundImage: "radial-gradient(#D1D5DB 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -150,9 +160,9 @@ export function Certifications() {
                     type="button"
                     disabled={!isInteractive}
                     onClick={() => isInteractive && setSelectedCert(cert)}
-                    className="group flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1E3A5F]/45 hover:shadow-[0_12px_30px_-20px_rgba(17,24,39,0.2)] disabled:cursor-default disabled:hover:translate-y-0"
+                    className="group flex h-full w-full cursor-pointer flex-col rounded-xl border border-[#E5E7EB] bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#1E3A5F]/40 hover:shadow-md disabled:cursor-default disabled:hover:translate-y-0"
                   >
-                    <div className="w-full">
+                    <div className="w-full flex-1">
                       {isImage && cert.filePath ? (
                         <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#FAF9F6]">
                           <Image
@@ -205,14 +215,16 @@ export function Certifications() {
                       </p>
                     </div>
 
-                    <div className="mt-5 flex w-full items-center justify-between border-t border-[#E5E7EB] pt-3.5 text-xs font-medium text-[#4B5563]">
-                      <span className="transition-colors group-hover:text-[#111827]">
-                        Preview Certificate
-                      </span>
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5 text-[#1E3A5F] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        strokeWidth={1.75}
-                      />
+                    <div className="mt-auto w-full pt-5">
+                      <div className="flex w-full items-center justify-between border-t border-[#E5E7EB] pt-3.5 text-xs font-medium text-[#4B5563]">
+                        <span className="transition-colors group-hover:text-[#111827]">
+                          Preview Certificate
+                        </span>
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 text-[#1E3A5F] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          strokeWidth={1.75}
+                        />
+                      </div>
                     </div>
                   </button>
                 </motion.div>

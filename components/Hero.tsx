@@ -13,7 +13,7 @@ import { heroStats, siteProfile } from "@/data/portfolioData";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-[#E5E7EB] py-16 sm:py-24">
+    <section className="relative overflow-hidden border-b border-[#E5E7EB]/70 bg-[#FAF9F6] py-20 lg:py-24">
       {/* Subtle graph-paper background texture */}
       <div
         aria-hidden="true"
@@ -25,7 +25,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-12">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-14 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -131,7 +131,7 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5"
         >
-          <div className="relative mx-auto max-w-sm lg:ml-auto lg:max-w-[380px]">
+          <div className="relative mx-auto max-w-sm lg:ml-auto lg:max-w-[420px]">
             {/* Portrait frame */}
             <div className="relative overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white p-2 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.22)]">
               <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-xl bg-[#F3F1EC]">
@@ -140,7 +140,7 @@ export function Hero() {
                   alt={siteProfile.portraitAlt}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 384px, 380px"
+                  sizes="(max-width: 1024px) 384px, 420px"
                   className="object-cover object-top"
                 />
               </div>

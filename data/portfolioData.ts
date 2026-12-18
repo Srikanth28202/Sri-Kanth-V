@@ -35,6 +35,7 @@ export interface LeadershipItem {
   title: string;
   organization: string;
   summary: string;
+  icon: "users" | "briefcase" | "graduation" | "award";
 }
 
 export interface CertificationItem {
@@ -52,6 +53,11 @@ export interface CertificationItem {
 export interface SkillItem {
   name: string;
   category?: "Data & Analytics" | "AI & ML" | "Engineering";
+}
+
+export interface SkillGroup {
+  label: string;
+  items: string[];
 }
 
 export interface HeroStatItem {
@@ -106,6 +112,21 @@ export const skills: SkillItem[] = [
   { name: "React", category: "Engineering" },
   { name: "Next.js", category: "Engineering" },
   { name: "Machine Learning", category: "AI & ML" },
+];
+
+export const skillGroups: SkillGroup[] = [
+  {
+    label: "AI / ML",
+    items: ["Python", "Scikit-learn", "NLP", "OpenCV", "SHAP"],
+  },
+  {
+    label: "Data & BI",
+    items: ["SQL", "Power BI", "Power Query", "DAX", "Excel"],
+  },
+  {
+    label: "Web & Stack",
+    items: ["Next.js", "React", "FastAPI", "MongoDB", "SQL Server"],
+  },
 ];
 
 export const projectCategories: Array<"All" | ProjectCategory> = [
@@ -377,6 +398,7 @@ export const leadership: LeadershipItem[] = [
     organization: "SJC Institute of Technology",
     summary:
       "Represented the AI & ML cohort across four academic years, bridging communication between faculty and students.",
+    icon: "users",
   },
   {
     id: "placement-coordinator",
@@ -384,6 +406,7 @@ export const leadership: LeadershipItem[] = [
     organization: "SJC Institute of Technology",
     summary:
       "Assisted campus recruitment drives, employer logistics, and student coordination during placement cycles.",
+    icon: "briefcase",
   },
   {
     id: "technical-trainer",
@@ -391,6 +414,15 @@ export const leadership: LeadershipItem[] = [
     organization: "Artsy Technologies & Peer Mentorship",
     summary:
       "Mentored interns and learners in programming fundamentals, AI/ML workflows, and practical software implementation.",
+    icon: "graduation",
+  },
+  {
+    id: "mathematics-talent-exam",
+    title: "Bronze Medalist — State-Level Mathematics Talent Exam",
+    organization: "State-Level Academic Recognition",
+    summary:
+      "Awarded Bronze Medal for analytical problem-solving and quantitative aptitude at the state-level mathematics competition.",
+    icon: "award",
   },
 ];
 

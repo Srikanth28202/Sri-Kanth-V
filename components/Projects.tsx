@@ -59,9 +59,19 @@ export function Projects() {
     <section
       id="work"
       ref={sectionRef}
-      className="scroll-mt-20 border-b border-[#E5E7EB] py-20 sm:py-24"
+      className="relative scroll-mt-20 border-b border-[#E5E7EB]/70 bg-[#FAF9F6] py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+      {/* Ultra-faint dot texture behind header */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-56 opacity-40 [mask-image:linear-gradient(to_bottom,#000_25%,transparent_100%)]"
+        style={{
+          backgroundImage: "radial-gradient(#D1D5DB 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -118,7 +128,7 @@ export function Projects() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex h-full flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1E3A5F]/45 hover:shadow-[0_12px_30px_-20px_rgba(17,24,39,0.2)]"
+                className="group flex h-full flex-col rounded-xl border border-[#E5E7EB] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#1E3A5F]/40 hover:shadow-md"
               >
                 <button
                   type="button"
@@ -156,7 +166,8 @@ export function Projects() {
                   </div>
                 </button>
 
-                <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#E5E7EB] pt-4 font-mono text-[12px] font-medium">
+                <div className="mt-auto pt-6">
+                  <div className="flex items-center justify-between gap-4 border-t border-[#E5E7EB] pt-4 font-mono text-[12px] font-medium">
                   <div className="flex items-center gap-4">
                     {project.liveUrl && (
                       <a
@@ -190,6 +201,7 @@ export function Projects() {
                   >
                     Details →
                   </button>
+                  </div>
                 </div>
               </motion.article>
             ))}

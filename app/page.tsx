@@ -8,7 +8,7 @@ import { Projects } from "@/components/Projects";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#111827]">
+    <div className="min-h-screen overflow-x-clip bg-[#FAF9F6] text-[#111827]">
       <Navbar />
       <main>
         <Hero />

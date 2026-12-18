@@ -25,7 +25,7 @@ export function Navbar() {
           : "border-b border-transparent bg-[#FAF9F6]/70"
       }`}
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-10 lg:px-12">
         <a
           href="#"
           className="font-serif text-xl tracking-[-0.02em] leading-[1.05] text-[#111827] transition-colors hover:text-[#1E3A5F]"
@@ -71,7 +71,7 @@ export function Navbar() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[#E5E7EB] bg-[#FAF9F6]/95 px-6 py-4 backdrop-blur-md md:hidden"
+          className="border-t border-[#E5E7EB] bg-[#FAF9F6]/95 px-6 py-4 backdrop-blur-md sm:px-10 md:hidden"
         >
           <div className="flex flex-col gap-3">
             {navLinks.map((item) => (
