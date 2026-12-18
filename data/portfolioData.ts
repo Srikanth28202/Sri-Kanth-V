@@ -202,7 +202,7 @@ export const projects: ProjectItem[] = [
     tags: ["Web Development", "Full-Stack"],
     githubUrl: "",
     liveUrl: "https://nagaraseva.com",
-    year: "2025",
+    year: "2026",
   },
   {
     id: "keccta-in",
@@ -220,7 +220,7 @@ export const projects: ProjectItem[] = [
     tags: ["Next.js", "React.js", "Technical SEO"],
     githubUrl: "",
     liveUrl: "https://keccta.in",
-    year: "2025",
+    year: "2026",
   },
   // Add future projects below using the ProjectItem shape:
   // {
@@ -248,22 +248,22 @@ export const experience: TimelineItem[] = [
     category: "experience",
   },
   {
+    id: "tattvasphere-technologies",
+    organization: "Tattvasphere Technologies LLP",
+    role: "Freelance Software Developer",
+    period: "Aug 2026 – Ongoing",
+    summary:
+      "Developing and delivering production web platforms including Nagaraseva.com and KECCTA.in.",
+    highlights: ["Nagaraseva.com", "KECCTA.in"],
+    category: "experience",
+  },
+  {
     id: "artsy-technologies",
     organization: "Artsy Technologies",
     role: "AI/ML Intern & Intern Trainer",
     period: "Oct 2025 – Jul 2026",
     summary:
       "Built applied machine learning solutions while mentoring incoming interns on foundational AI concepts and clean implementation practices.",
-    category: "experience",
-  },
-  {
-    id: "tattvasphere-technologies",
-    organization: "Tattvasphere Technologies LLP",
-    role: "Freelance Software Developer",
-    period: "2025",
-    summary:
-      "Developed and delivered production web platforms including Nagaraseva.com and KECCTA.in.",
-    highlights: ["Nagaraseva.com", "KECCTA.in"],
     category: "experience",
   },
   {
