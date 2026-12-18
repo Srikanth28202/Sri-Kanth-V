@@ -102,8 +102,10 @@ const personJsonLd = {
 
 const themeInitScript = `
   try {
-    if (localStorage.getItem('theme') === 'dark') {
+    if (localStorage.getItem('theme') !== 'light') {
       document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
     }
   } catch (e) {}
 `;
@@ -117,7 +119,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-[#FAF9F6] font-sans text-[16px] leading-[1.6] text-[#111827] transition-colors duration-300 antialiased dark:bg-[#0B1120] dark:text-[#F8FAFC]">
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

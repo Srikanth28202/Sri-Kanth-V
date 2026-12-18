@@ -77,7 +77,7 @@ export function Certifications() {
                   aria-hidden="true"
                   className="font-mono text-2xl font-normal tracking-[-0.02em] text-[#1E3A5F]/25 select-none dark:text-[#38BDF8]/30 sm:text-3xl"
                 >
-                  04
+                  05
                 </span>
                 <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase dark:text-[#38BDF8]">
                   Credentials

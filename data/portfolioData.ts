@@ -12,6 +12,34 @@ export interface CurrentFocusItem {
   value: string;
 }
 
+export interface QuickInfoItem {
+  label: string;
+  value: string;
+  hasStatusDot?: boolean;
+}
+
+export interface ServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+  icon: "ai" | "analytics" | "web";
+}
+
+export interface TestimonialItem {
+  id: string;
+  quote: string;
+  author: string;
+  role: string;
+  projectBadge: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -99,6 +127,7 @@ export const siteProfile = {
 
 export const navLinks: NavItem[] = [
   { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
   { label: "Journey", href: "#journey" },
   { label: "Certifications", href: "#certifications" },
@@ -164,6 +193,101 @@ export const currentFocusItems: CurrentFocusItem[] = [
   {
     label: "Core Focus",
     value: "Applied AI/ML & Analytics",
+  },
+];
+
+export const quickInfoItems: QuickInfoItem[] = [
+  {
+    label: "Location",
+    value: "Doddaballapura, Karnataka",
+  },
+  {
+    label: "Education",
+    value: "B.E. AI & ML (8.66 CGPA)",
+  },
+  {
+    label: "Experience",
+    value: "Internships & Freelance",
+  },
+  {
+    label: "Availability",
+    value: "Open for Opportunities",
+    hasStatusDot: true,
+  },
+];
+
+export const services: ServiceItem[] = [
+  {
+    id: "ai-ml-solutions",
+    title: "AI & Machine Learning Solutions",
+    description:
+      "Building predictive models, NLP/voice workflows, time-series forecasting, and practical AI integrations tailored to real-world problems.",
+    tags: ["Python", "LLMs", "NLP", "Forecasting"],
+    icon: "ai",
+  },
+  {
+    id: "data-analytics-power-bi",
+    title: "Data Analytics & Power BI",
+    description:
+      "Transforming raw datasets into clean star-schema models, interactive Power BI dashboards, and actionable KPI reporting.",
+    tags: ["Power BI", "SQL", "DAX", "Excel"],
+    icon: "analytics",
+  },
+  {
+    id: "full-stack-web-development",
+    title: "Full-Stack Web Development",
+    description:
+      "Designing and deploying fast, responsive, SEO-ready web platforms using modern frameworks, REST APIs, and payment integrations.",
+    tags: ["Next.js", "React", "FastAPI", "MongoDB"],
+    icon: "web",
+  },
+];
+
+// Placeholder collaborations ready to be replaced with exact client/mentor quotes
+// from Tattvasphere Technologies LLP, Artsy Technologies, KECCTA, or RealStart.
+export const testimonials: TestimonialItem[] = [
+  {
+    id: "collaboration-web-seo",
+    quote:
+      "Placeholder endorsement ready for your exact client quote — highlighting timely full-stack delivery, clean technical SEO setup, and dependable communication throughout launch.",
+    author: "Client / Partner Name",
+    role: "KECCTA.in · Collaboration Placeholder",
+    projectBadge: "KECCTA.in",
+  },
+  {
+    id: "collaboration-engineering-mentorship",
+    quote:
+      "Placeholder endorsement ready for your exact feedback from Tattvasphere Technologies LLP or Artsy Technologies — highlighting practical problem-solving and consistent execution.",
+    author: "Team Lead / Mentor Name",
+    role: "Tattvasphere / Artsy · Placeholder",
+    projectBadge: "Engineering & AI",
+  },
+];
+
+export const faqs: FaqItem[] = [
+  {
+    id: "roles-projects",
+    question: "What kind of roles or projects are you open to?",
+    answer:
+      "Full-time AI/ML Engineer, Data Analyst, and Full-Stack Developer roles, as well as freelance web and analytics projects.",
+  },
+  {
+    id: "primary-stack",
+    question: "What is your primary tech stack?",
+    answer:
+      "Python, SQL, Power BI (Power Query & DAX), Next.js, React.js, FastAPI, MongoDB, and SQL Server.",
+  },
+  {
+    id: "remote-clients",
+    question: "Do you work with clients outside Bengaluru?",
+    answer:
+      "Yes, I collaborate remotely with teams and clients anywhere while remaining based in Doddaballapura, Bengaluru Rural.",
+  },
+  {
+    id: "getting-started",
+    question: "How can we get started on a project or interview?",
+    answer:
+      "Reach out directly via the Contact form below or email srikanth200428@gmail.com with a brief overview and timeline.",
   },
 ];
 
