@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -16,7 +16,22 @@ import { Reveal } from "@/components/Reveal";
 import { certifications, type CertificationItem } from "@/data/portfolioData";
 
 export function Certifications() {
+  const [showAll, setShowAll] = useState(false);
   const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const hasMoreCertifications = certifications.length > 5;
+  const visibleCertifications =
+    hasMoreCertifications && !showAll ? certifications.slice(0, 5) : certifications;
+
+  const handleToggleShowAll = () => {
+    if (showAll) {
+      setShowAll(false);
+      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      setShowAll(true);
+    }
+  };
 
   useEffect(() => {
     if (!selectedCert) return;
@@ -44,6 +59,7 @@ export function Certifications() {
   return (
     <section
       id="certifications"
+      ref={sectionRef}
       className="scroll-mt-20 border-b border-[#E5E7EB] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
@@ -63,120 +79,161 @@ export function Certifications() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {certifications.map((cert, index) => {
-            const isUpcoming = cert.status === "upcoming";
-            const isInteractive = Boolean(cert.filePath) && !isUpcoming;
-            const isImage = cert.fileType === "image" && Boolean(cert.filePath);
+        <motion.div layout className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {visibleCertifications.map((cert, index) => {
+              const isUpcoming = cert.status === "upcoming";
+              const isInteractive = Boolean(cert.filePath) && !isUpcoming;
 
-            if (isUpcoming) {
-              return (
-                <Reveal key={cert.id} delay={Math.min(index * 0.04, 0.24)} className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-xl border border-dashed border-[#D1D5DB] bg-[#FAF9F6] p-5">
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#6B7280]">
-                          <Sparkles className="h-4 w-4" strokeWidth={1.75} />
-                        </span>
-                        <span className="font-mono text-[12px] font-medium text-[#6B7280]">
-                          {cert.date}
-                        </span>
+              if (isUpcoming) {
+                return (
+                  <motion.div
+                    key={cert.id}
+                    layout
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: index < 5 ? Math.min(index * 0.04, 0.2) : 0,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="h-full"
+                  >
+                    <div className="flex h-full flex-col justify-between rounded-xl border border-dashed border-[#D1D5DB] bg-[#FAF9F6] p-5">
+                      <div>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#6B7280]">
+                            <Sparkles className="h-4 w-4" strokeWidth={1.75} />
+                          </span>
+                          <span className="font-mono text-[12px] font-medium text-[#6B7280]">
+                            {cert.date}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-4 font-serif text-xl leading-[1.05] tracking-[-0.02em] text-[#4B5563]">
+                          {cert.title}
+                        </h3>
+
+                        <p className="mt-1.5 font-mono text-[12px] font-medium text-[#1E3A5F]">
+                          {cert.issuer}
+                        </p>
+
+                        {cert.note && (
+                          <p className="mt-3 font-sans text-sm leading-[1.6] text-[#6B7280]">
+                            {cert.note}
+                          </p>
+                        )}
                       </div>
+                    </div>
+                  </motion.div>
+                );
+              }
 
-                      <h3 className="mt-4 font-serif text-xl leading-[1.05] tracking-[-0.02em] text-[#4B5563]">
+              const isImage = cert.fileType === "image" && Boolean(cert.filePath);
+
+              return (
+                <motion.div
+                  key={cert.id}
+                  layout
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: index < 5 ? Math.min(index * 0.04, 0.2) : 0,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="h-full"
+                >
+                  <button
+                    type="button"
+                    disabled={!isInteractive}
+                    onClick={() => isInteractive && setSelectedCert(cert)}
+                    className="group flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1E3A5F]/45 hover:shadow-[0_12px_30px_-20px_rgba(17,24,39,0.2)] disabled:cursor-default disabled:hover:translate-y-0"
+                  >
+                    <div className="w-full">
+                      {isImage && cert.filePath ? (
+                        <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#FAF9F6]">
+                          <Image
+                            src={encodeURI(cert.filePath)}
+                            alt={cert.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 320px"
+                            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                        </div>
+                      ) : (
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] text-[#1E3A5F]">
+                              {cert.fileType === "pdf" ? (
+                                <FileText className="h-4 w-4" strokeWidth={1.75} />
+                              ) : (
+                                <Award className="h-4 w-4" strokeWidth={1.75} />
+                              )}
+                            </span>
+                            {cert.fileType === "pdf" && (
+                              <span className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[12px] font-medium text-[#4B5563]">
+                                PDF Certificate
+                              </span>
+                            )}
+                          </div>
+                          <span className="font-mono text-[12px] font-medium text-[#6B7280]">
+                            {cert.date}
+                          </span>
+                        </div>
+                      )}
+
+                      {isImage && (
+                        <div className="mb-1 flex items-center justify-between gap-2">
+                          <span className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[12px] font-medium text-[#4B5563]">
+                            Certificate
+                          </span>
+                          <span className="font-mono text-[12px] font-medium text-[#6B7280]">
+                            {cert.date}
+                          </span>
+                        </div>
+                      )}
+
+                      <h3 className="mt-4 font-serif text-xl leading-[1.05] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#1E3A5F]">
                         {cert.title}
                       </h3>
 
                       <p className="mt-1.5 font-mono text-[12px] font-medium text-[#1E3A5F]">
                         {cert.issuer}
                       </p>
-
-                      {cert.note && (
-                        <p className="mt-3 font-sans text-sm leading-[1.6] text-[#6B7280]">
-                          {cert.note}
-                        </p>
-                      )}
                     </div>
-                  </div>
-                </Reveal>
+
+                    <div className="mt-5 flex w-full items-center justify-between border-t border-[#E5E7EB] pt-3.5 text-xs font-medium text-[#4B5563]">
+                      <span className="transition-colors group-hover:text-[#111827]">
+                        Preview Certificate
+                      </span>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 text-[#1E3A5F] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        strokeWidth={1.75}
+                      />
+                    </div>
+                  </button>
+                </motion.div>
               );
-            }
+            })}
+          </AnimatePresence>
+        </motion.div>
 
-            return (
-              <Reveal key={cert.id} delay={Math.min(index * 0.04, 0.24)} className="h-full">
-                <button
-                  type="button"
-                  disabled={!isInteractive}
-                  onClick={() => isInteractive && setSelectedCert(cert)}
-                  className="group flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1E3A5F]/45 hover:shadow-[0_12px_30px_-20px_rgba(17,24,39,0.2)] disabled:cursor-default disabled:hover:translate-y-0"
-                >
-                  <div className="w-full">
-                    {isImage && cert.filePath ? (
-                      <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#FAF9F6]">
-                        <Image
-                          src={encodeURI(cert.filePath)}
-                          alt={cert.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 320px"
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] text-[#1E3A5F]">
-                            {cert.fileType === "pdf" ? (
-                              <FileText className="h-4 w-4" strokeWidth={1.75} />
-                            ) : (
-                              <Award className="h-4 w-4" strokeWidth={1.75} />
-                            )}
-                          </span>
-                          {cert.fileType === "pdf" && (
-                            <span className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[12px] font-medium text-[#4B5563]">
-                              PDF Certificate
-                            </span>
-                          )}
-                        </div>
-                        <span className="font-mono text-[12px] font-medium text-[#6B7280]">
-                          {cert.date}
-                        </span>
-                      </div>
-                    )}
-
-                    {isImage && (
-                      <div className="mb-1 flex items-center justify-between gap-2">
-                        <span className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[12px] font-medium text-[#4B5563]">
-                          Certificate
-                        </span>
-                        <span className="font-mono text-[12px] font-medium text-[#6B7280]">
-                          {cert.date}
-                        </span>
-                      </div>
-                    )}
-
-                    <h3 className="mt-4 font-serif text-xl leading-[1.05] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#1E3A5F]">
-                      {cert.title}
-                    </h3>
-
-                    <p className="mt-1.5 font-mono text-[12px] font-medium text-[#1E3A5F]">
-                      {cert.issuer}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex w-full items-center justify-between border-t border-[#E5E7EB] pt-3.5 text-xs font-medium text-[#4B5563]">
-                    <span className="transition-colors group-hover:text-[#111827]">
-                      Preview Certificate
-                    </span>
-                    <ArrowUpRight
-                      className="h-3.5 w-3.5 text-[#1E3A5F] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      strokeWidth={1.75}
-                    />
-                  </div>
-                </button>
-              </Reveal>
-            );
-          })}
-        </div>
+        {hasMoreCertifications && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={handleToggleShowAll}
+              className="cursor-pointer rounded-full border border-[#E5E7EB] bg-white px-6 py-2.5 text-sm font-medium text-[#111827] transition-all hover:border-[#1E3A5F] hover:text-[#1E3A5F]"
+            >
+              {showAll
+                ? "Show Less"
+                : `View All Certifications (${certifications.length})`}
+            </button>
+          </div>
+        )}
       </div>
 
       <AnimatePresence>

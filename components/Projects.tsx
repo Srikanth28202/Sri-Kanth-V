@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Github, X } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -13,12 +13,28 @@ import {
 
 export function Projects() {
   const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>("All");
+  const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   const filteredProjects =
     activeCategory === "All"
       ? projects
       : projects.filter((project) => project.categories.includes(activeCategory));
+
+  const isAllCategory = activeCategory === "All";
+  const hasMoreProjects = isAllCategory && filteredProjects.length > 5;
+  const visibleProjects =
+    hasMoreProjects && !showAll ? filteredProjects.slice(0, 5) : filteredProjects;
+
+  const handleToggleShowAll = () => {
+    if (showAll) {
+      setShowAll(false);
+      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      setShowAll(true);
+    }
+  };
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -40,7 +56,11 @@ export function Projects() {
   }, [selectedProject]);
 
   return (
-    <section id="work" className="scroll-mt-20 border-b border-[#E5E7EB] py-20 sm:py-24">
+    <section
+      id="work"
+      ref={sectionRef}
+      className="scroll-mt-20 border-b border-[#E5E7EB] py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -90,7 +110,7 @@ export function Projects() {
           className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
+            {visibleProjects.map((project) => (
               <motion.article
                 key={project.id}
                 layout
@@ -175,6 +195,18 @@ export function Projects() {
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {hasMoreProjects && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={handleToggleShowAll}
+              className="cursor-pointer rounded-full border border-[#E5E7EB] bg-white px-6 py-2.5 text-sm font-medium text-[#111827] transition-all hover:border-[#1E3A5F] hover:text-[#1E3A5F]"
+            >
+              {showAll ? "Show Less" : `View All Projects (${projects.length})`}
+            </button>
+          </div>
+        )}
       </div>
 
       <AnimatePresence>
