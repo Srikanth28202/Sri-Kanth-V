@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FileText, Menu, X } from "lucide-react";
+import { ArrowDown, Menu, X } from "lucide-react";
 import { navLinks, siteProfile } from "@/data/portfolioData";
 
 export function Navbar() {
@@ -22,7 +22,7 @@ export function Navbar() {
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-[#E5E7EB]/90 bg-[#FAF9F6]/85 backdrop-blur-md"
-          : "border-b border-transparent bg-[#FAF9F6]/60"
+          : "border-b border-transparent bg-[#FAF9F6]/70"
       }`}
     >
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-8">
@@ -43,26 +43,29 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
           <a
             href={siteProfile.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] transition-colors duration-200 hover:border-[#3B5B6B] hover:text-[#3B5B6B]"
+            className="hidden items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] transition-colors duration-200 hover:border-[#3B5B6B] hover:text-[#3B5B6B] md:inline-flex"
           >
-            <FileText className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />
             <span>Resume</span>
+            <ArrowDown className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />
           </a>
-        </nav>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileOpen}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#111827] transition-colors hover:border-[#3B5B6B]/50 md:hidden"
-        >
-          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#111827] transition-colors hover:border-[#3B5B6B]/50 md:hidden"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen && (
@@ -88,8 +91,8 @@ export function Navbar() {
               onClick={() => setMobileOpen(false)}
               className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#3B5B6B] hover:text-[#3B5B6B]"
             >
-              <FileText className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />
               <span>Resume</span>
+              <ArrowDown className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />
             </a>
           </div>
         </nav>

@@ -40,6 +40,8 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   date: string;
+  filePath?: string;
+  fileType?: "pdf" | "image";
   credentialUrl?: string;
   status?: "completed" | "in-progress" | "upcoming";
   note?: string;
@@ -50,12 +52,18 @@ export interface SkillItem {
   category?: "Data & Analytics" | "AI & ML" | "Engineering";
 }
 
+export interface HeroStatItem {
+  value: string;
+  label: string;
+}
+
 export const siteUrl = "https://sri-kanth-v.vercel.app";
 
 export const siteProfile = {
   name: "Sri Kanth V",
   location: "Doddaballapura, Karnataka",
-  roleLine: "AI/ML Engineer · Data Analyst · Developer",
+  availability: "Available for Opportunities",
+  roleLine: "AI/ML Engineer · Data Analyst · Full-Stack Developer",
   shortBio:
     "B.E. graduate in Artificial Intelligence & Machine Learning from SJC Institute of Technology (2022–2026). I enjoy turning data into clarity and building thoughtful, practical software.",
   portraitSrc: "/assesta/SRI.jpeg",
@@ -80,6 +88,12 @@ export const navLinks: NavItem[] = [
   { label: "Journey", href: "#journey" },
   { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact" },
+];
+
+export const heroStats: HeroStatItem[] = [
+  { value: "8.66 CGPA", label: "SJC Institute of Technology" },
+  { value: "5+ Core Projects", label: "AI/ML & Analytics" },
+  { value: "2+ Industry Internships", label: "Artsy Tech & Anudip" },
 ];
 
 export const skills: SkillItem[] = [
@@ -302,20 +316,106 @@ export const leadership: LeadershipItem[] = [
 
 export const certifications: CertificationItem[] = [
   {
-    id: "cisco-aicte-cybersecurity",
-    title: "Cisco AICTE Cybersecurity Virtual Internship",
-    issuer: "Cisco Networking Academy · AICTE",
+    id: "junior-cybersecurity-analyst",
+    title: "Cybersecurity Essentials (Junior Cybersecurity Analyst)",
+    issuer: "Cisco Networking Academy · SJCIT",
     date: "Aug 2025",
+    filePath: "/assets/certificate/Junior Cybersecurity Analyst.pdf",
+    fileType: "pdf",
     status: "completed",
-    note: "Foundational network defense, security operations, and cyber hygiene.",
   },
   {
-    id: "anudip-data-analytics",
-    title: "Data & Business Analytics Using AI",
-    issuer: "Anudip Foundation",
-    date: "Ongoing",
-    status: "in-progress",
-    note: "Applied statistical analysis, BI storytelling, and AI-driven analytics.",
+    id: "exploring-networking-packet-tracer",
+    title: "Exploring Networking with Cisco Packet Tracer",
+    issuer: "Cisco Networking Academy · SJCIT",
+    date: "Aug 2025",
+    filePath: "/assets/certificate/Exploring Networking with Cisco Packet Tracer.pdf",
+    fileType: "pdf",
+    status: "completed",
+  },
+  {
+    id: "getting-started-packet-tracer",
+    title: "Getting Started with Cisco Packet Tracer",
+    issuer: "Cisco Networking Academy · SJCIT",
+    date: "Aug 2025",
+    filePath: "/assets/certificate/Getting Started with Cisco Packet Tracer.pdf",
+    fileType: "pdf",
+    status: "completed",
+  },
+  {
+    id: "machine-learning-fundamentals",
+    title: "Machine Learning Fundamentals",
+    issuer: "Infosys Springboard",
+    date: "May 2025",
+    filePath: "/assets/certificate/Machine Learning Fundamentals.pdf",
+    fileType: "pdf",
+    status: "completed",
+  },
+  {
+    id: "introduction-to-cybersecurity",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy · SJCIT",
+    date: "May 2025",
+    filePath: "/assets/certificate/Introduction to Cybersecurity.pdf",
+    fileType: "pdf",
+    status: "completed",
+  },
+  {
+    id: "python-essentials-2",
+    title: "Python Essentials 2",
+    issuer: "Cisco Networking Academy",
+    date: "May 2025",
+    filePath: "/assets/certificate/Python Essentials 2.pdf",
+    fileType: "pdf",
+    status: "completed",
+  },
+  {
+    id: "introduction-to-cloud-computing",
+    title: "Introduction to Cloud Computing",
+    issuer: "Infosys Springboard",
+    date: "Apr 2025",
+    filePath: "/assets/certificate/Introduction to Cloud Computing.pdf",
+    fileType: "pdf",
+    status: "completed",
+  },
+  {
+    id: "python-essentials-1",
+    title: "Python Essentials 1",
+    issuer: "Cisco Networking Academy · SJCIT",
+    date: "Apr 2025",
+    filePath: "/assets/certificate/Python Essentials 1.pdf",
+    fileType: "pdf",
+    status: "completed",
+  },
+  {
+    id: "artificial-intelligence-fundamentals",
+    title: "Artificial Intelligence Fundamentals",
+    issuer: "Great Learning Academy",
+    date: "Dec 2024",
+    filePath: "/assets/certificate/Artificial Inteligence Fundamentals.pdf",
+    fileType: "pdf",
+    credentialUrl: "https://www.mygreatlearning.com/certificate/JDCYLWTA",
+    status: "completed",
+  },
+  {
+    id: "introduction-to-machine-learning",
+    title: "Introduction to Machine Learning",
+    issuer: "Great Learning Academy",
+    date: "Dec 2024",
+    filePath: "/assets/certificate/Introduction to machine learning.pdf",
+    fileType: "pdf",
+    credentialUrl: "https://www.mygreatlearning.com/certificate/ODSJOCAV",
+    status: "completed",
+  },
+  {
+    id: "mongodb-tutorial",
+    title: "MongoDB Tutorial",
+    issuer: "Great Learning Academy",
+    date: "Sep 2024",
+    filePath: "/assets/certificate/Mangodb Tutorial.pdf",
+    fileType: "pdf",
+    credentialUrl: "https://www.mygreatlearning.com/certificate/RTQQZMKR",
+    status: "completed",
   },
   {
     id: "more-certifications-soon",
@@ -323,7 +423,7 @@ export const certifications: CertificationItem[] = [
     issuer: "Verified Credentials Archive",
     date: "2026",
     status: "upcoming",
-    note: "Additional cloud, machine learning, and data engineering credentials will be published here.",
+    note: "Additional cloud, machine learning, and data analytics credentials will be published here.",
   },
-  // Append new certifications above the placeholder card as you earn them.
+  // Append new image or PDF certificates from /assets/certificate above the placeholder card.
 ];
