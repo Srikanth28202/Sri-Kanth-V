@@ -28,12 +28,12 @@ export function Navbar() {
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-8">
         <a
           href="#"
-          className="font-serif text-xl tracking-tight text-[#111827] transition-colors hover:text-[#3B5B6B]"
+          className="font-serif text-xl tracking-[-0.02em] leading-[1.05] text-[#111827] transition-colors hover:text-[#3B5B6B]"
         >
           {siteProfile.name}
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 font-sans md:flex" aria-label="Primary">
           {navLinks.map((item) => (
             <a
               key={item.href}
@@ -50,7 +50,7 @@ export function Navbar() {
             href={siteProfile.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] transition-colors duration-200 hover:border-[#3B5B6B] hover:text-[#3B5B6B] md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.03em] text-[#111827] transition-colors duration-200 hover:border-[#3B5B6B] hover:text-[#3B5B6B] md:inline-flex"
           >
             <span>Resume</span>
             <ArrowDown className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />
@@ -89,7 +89,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#3B5B6B] hover:text-[#3B5B6B]"
+              className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.03em] text-[#111827] transition-colors hover:border-[#3B5B6B] hover:text-[#3B5B6B]"
             >
               <span>Resume</span>
               <ArrowDown className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />

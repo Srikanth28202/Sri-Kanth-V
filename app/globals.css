@@ -3,6 +3,7 @@
 @theme inline {
   --font-sans: var(--font-sans-google), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-serif-google), ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: var(--font-mono-google), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-background: #FAF9F6;
   --color-surface: #FFFFFF;
   --color-surface-muted: #F3F1EC;
@@ -12,18 +13,29 @@
   --color-accent: #3B5B6B;
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: #FAF9F6;
-  color: #111827;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF9F6;
+    color: #111827;
+  }
 
-body {
-  background-color: #FAF9F6;
-  color: #111827;
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  body {
+    background-color: #FAF9F6;
+    color: #111827;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
 }
 
 ::selection {

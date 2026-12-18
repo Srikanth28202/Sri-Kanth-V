@@ -45,14 +45,14 @@ export function Projects() {
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold tracking-[0.12em] text-[#3B5B6B] uppercase">
+              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#3B5B6B] uppercase">
                 Selected Work
               </p>
-              <h2 className="mt-2 font-serif text-3xl text-[#111827] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-4xl">
                 Featured Projects
               </h2>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-[#4B5563]">
+            <p className="max-w-sm font-sans text-[16px] leading-[1.6] text-[#4B5563]">
               A curated selection of analytics dashboards, AI systems, forecasting models, and production web platforms.
             </p>
           </div>
@@ -72,7 +72,7 @@ export function Projects() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-200 ${
+                  className={`rounded-full px-4 py-1.5 font-mono text-[12px] font-medium tracking-[0.03em] transition-all duration-200 ${
                     isActive
                       ? "bg-[#111827] text-white"
                       : "border border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#3B5B6B]/50 hover:text-[#111827]"
@@ -106,21 +106,21 @@ export function Projects() {
                   className="flex flex-1 cursor-pointer flex-col text-left focus:outline-none"
                 >
                   <div className="flex w-full items-start justify-between gap-3">
-                    <span className="text-[11px] font-medium tracking-[0.06em] text-[#3B5B6B] uppercase">
+                    <span className="font-mono text-[12px] font-medium tracking-[0.06em] text-[#3B5B6B] uppercase">
                       {project.categories.join(" · ")}
                     </span>
                     {project.year && (
-                      <span className="shrink-0 text-xs font-medium text-[#6B7280]">
+                      <span className="shrink-0 font-mono text-[12px] font-medium text-[#6B7280]">
                         {project.year}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="mt-2 font-serif text-2xl tracking-tight text-[#111827] transition-colors group-hover:text-[#3B5B6B]">
+                  <h3 className="mt-2 font-serif text-2xl leading-[1.05] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#3B5B6B]">
                     {project.title}
                   </h3>
 
-                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#4B5563]">
+                  <p className="mt-3 line-clamp-3 font-sans text-[16px] leading-[1.6] text-[#4B5563]">
                     {project.description}
                   </p>
 
@@ -128,7 +128,7 @@ export function Projects() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md bg-[#FAF9F6] px-2.5 py-1 text-[11px] font-medium text-[#4B5563] ring-1 ring-[#E5E7EB]"
+                        className="rounded-md bg-[#FAF9F6] px-2.5 py-1 font-mono text-[12px] font-medium text-[#4B5563] ring-1 ring-[#E5E7EB]"
                       >
                         {tag}
                       </span>
@@ -213,13 +213,13 @@ export function Projects() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.1em] text-[#3B5B6B] uppercase">
+                  <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#3B5B6B] uppercase">
                     {selectedProject.categories.join(" · ")}
                     {selectedProject.year ? ` · ${selectedProject.year}` : ""}
                   </p>
                   <h3
                     id="project-modal-title"
-                    className="mt-2 font-serif text-3xl tracking-tight text-[#111827] sm:text-4xl"
+                    className="mt-2 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-4xl"
                   >
                     {selectedProject.title}
                   </h3>
@@ -236,27 +236,27 @@ export function Projects() {
               </div>
 
               <div className="mt-6 rounded-xl border border-[#E5E7EB] bg-white p-5">
-                <p className="text-xs font-medium tracking-[0.08em] text-[#6B7280] uppercase">
+                <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#6B7280] uppercase">
                   Overview
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#4B5563] sm:text-[15px]">
+                <p className="mt-2 font-sans text-[16px] leading-[1.6] text-[#4B5563]">
                   {selectedProject.overview}
                 </p>
               </div>
 
               {selectedProject.highlights.length > 0 && (
                 <div className="mt-5">
-                  <p className="text-xs font-medium tracking-[0.08em] text-[#6B7280] uppercase">
+                  <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#6B7280] uppercase">
                     Key Highlights
                   </p>
                   <ul className="mt-3 space-y-2.5">
                     {selectedProject.highlights.map((highlight, idx) => (
                       <li
                         key={idx}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-[#4B5563]"
+                        className="flex items-start gap-2.5 font-sans text-[16px] leading-[1.6] text-[#4B5563]"
                       >
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#3B5B6B]"
+                          className="mt-1 h-4 w-4 shrink-0 text-[#3B5B6B]"
                           strokeWidth={1.75}
                         />
                         <span>{highlight}</span>
@@ -267,14 +267,14 @@ export function Projects() {
               )}
 
               <div className="mt-6">
-                <p className="text-xs font-medium tracking-[0.08em] text-[#6B7280] uppercase">
+                <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#6B7280] uppercase">
                   Tech Stack
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {selectedProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-medium text-[#111827]"
+                      className="rounded-full border border-[#E5E7EB] bg-white px-3 py-1 font-mono text-[12px] font-medium text-[#111827]"
                     >
                       {tag}
                     </span>

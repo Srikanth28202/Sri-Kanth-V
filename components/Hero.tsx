@@ -32,22 +32,22 @@ export function Hero() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-7"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white/90 px-3.5 py-1.5 text-xs font-medium text-[#4B5563]">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white/90 px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.03em] text-[#4B5563]">
             <MapPin className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />
             <span>
               {siteProfile.location} · {siteProfile.availability}
             </span>
           </div>
 
-          <h1 className="font-serif text-5xl leading-[1.06] tracking-tight text-[#111827] sm:text-6xl">
+          <h1 className="font-serif text-5xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-6xl">
             {siteProfile.name}
           </h1>
 
-          <p className="mt-4 text-base font-medium tracking-tight text-[#3B5B6B] sm:text-lg">
+          <p className="mt-4 font-sans text-base font-medium tracking-tight text-[#3B5B6B] sm:text-lg">
             {siteProfile.roleLine}
           </p>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#4B5563] sm:text-[17px]">
+          <p className="mt-4 max-w-xl font-sans text-[16px] leading-[1.6] text-[#4B5563]">
             {siteProfile.shortBio}
           </p>
 
@@ -58,10 +58,10 @@ export function Hero() {
                 key={stat.value}
                 className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 transition-colors duration-200 hover:border-[#3B5B6B]/40"
               >
-                <p className="text-sm font-semibold tracking-tight text-[#111827]">
+                <p className="font-mono text-[12px] font-semibold tracking-[0.02em] text-[#111827]">
                   {stat.value}
                 </p>
-                <p className="mt-0.5 text-xs text-[#6B7280]">{stat.label}</p>
+                <p className="mt-1 font-mono text-[12px] text-[#6B7280]">{stat.label}</p>
               </div>
             ))}
           </div>

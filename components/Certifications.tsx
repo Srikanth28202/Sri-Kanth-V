@@ -50,14 +50,14 @@ export function Certifications() {
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold tracking-[0.12em] text-[#3B5B6B] uppercase">
+              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#3B5B6B] uppercase">
                 Credentials
               </p>
-              <h2 className="mt-2 font-serif text-3xl text-[#111827] sm:text-4xl">
+              <h2 className="mt-2 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-4xl">
                 Certifications
               </h2>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-[#4B5563]">
+            <p className="max-w-sm font-sans text-[16px] leading-[1.6] text-[#4B5563]">
               Verified coursework across AI/ML, Python, cloud computing, networking, and cybersecurity. Select any credential to preview.
             </p>
           </div>
@@ -78,21 +78,21 @@ export function Certifications() {
                         <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#6B7280]">
                           <Sparkles className="h-4 w-4" strokeWidth={1.75} />
                         </span>
-                        <span className="text-xs font-medium text-[#6B7280]">
+                        <span className="font-mono text-[12px] font-medium text-[#6B7280]">
                           {cert.date}
                         </span>
                       </div>
 
-                      <h3 className="mt-4 font-serif text-xl leading-snug text-[#4B5563]">
+                      <h3 className="mt-4 font-serif text-xl leading-[1.05] tracking-[-0.02em] text-[#4B5563]">
                         {cert.title}
                       </h3>
 
-                      <p className="mt-1 text-xs font-medium text-[#3B5B6B]">
+                      <p className="mt-1.5 font-mono text-[12px] font-medium text-[#3B5B6B]">
                         {cert.issuer}
                       </p>
 
                       {cert.note && (
-                        <p className="mt-3 text-xs leading-relaxed text-[#6B7280]">
+                        <p className="mt-3 font-sans text-sm leading-[1.6] text-[#6B7280]">
                           {cert.note}
                         </p>
                       )}
@@ -132,12 +132,12 @@ export function Certifications() {
                             )}
                           </span>
                           {cert.fileType === "pdf" && (
-                            <span className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 text-[10px] font-medium text-[#4B5563]">
+                            <span className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[12px] font-medium text-[#4B5563]">
                               PDF Certificate
                             </span>
                           )}
                         </div>
-                        <span className="text-xs font-medium text-[#6B7280]">
+                        <span className="font-mono text-[12px] font-medium text-[#6B7280]">
                           {cert.date}
                         </span>
                       </div>
@@ -145,20 +145,20 @@ export function Certifications() {
 
                     {isImage && (
                       <div className="mb-1 flex items-center justify-between gap-2">
-                        <span className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 text-[10px] font-medium text-[#4B5563]">
+                        <span className="rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[12px] font-medium text-[#4B5563]">
                           Certificate
                         </span>
-                        <span className="text-xs font-medium text-[#6B7280]">
+                        <span className="font-mono text-[12px] font-medium text-[#6B7280]">
                           {cert.date}
                         </span>
                       </div>
                     )}
 
-                    <h3 className="mt-4 font-serif text-xl leading-snug text-[#111827] transition-colors group-hover:text-[#3B5B6B]">
+                    <h3 className="mt-4 font-serif text-xl leading-[1.05] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#3B5B6B]">
                       {cert.title}
                     </h3>
 
-                    <p className="mt-1.5 text-xs font-medium text-[#3B5B6B]">
+                    <p className="mt-1.5 font-mono text-[12px] font-medium text-[#3B5B6B]">
                       {cert.issuer}
                     </p>
                   </div>
@@ -202,12 +202,12 @@ export function Certifications() {
             >
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E7EB] bg-white px-5 py-4 sm:px-6">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium text-[#3B5B6B]">
+                  <p className="font-mono text-[12px] font-medium text-[#3B5B6B]">
                     {selectedCert.issuer} · {selectedCert.date}
                   </p>
                   <h3
                     id="cert-modal-title"
-                    className="mt-1 font-serif text-2xl leading-snug text-[#111827]"
+                    className="mt-1 font-serif text-2xl leading-[1.05] tracking-[-0.02em] text-[#111827]"
                   >
                     {selectedCert.title}
                   </h3>
