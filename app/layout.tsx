@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { siteProfile, siteUrl } from "@/data/portfolioData";
 import "./globals.css";
 
@@ -99,6 +100,14 @@ const personJsonLd = {
   sameAs: [siteProfile.socials.linkedin, siteProfile.socials.github],
 };
 
+const themeInitScript = `
+  try {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -107,14 +116,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#FAF9F6] font-sans text-[16px] leading-[1.6] text-[#111827] antialiased">
+      <body className="min-h-screen bg-[#FAF9F6] font-sans text-[16px] leading-[1.6] text-[#111827] transition-colors duration-300 antialiased dark:bg-[#0B1120] dark:text-[#F8FAFC]">
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
