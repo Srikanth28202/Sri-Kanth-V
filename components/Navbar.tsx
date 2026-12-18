@@ -1,0 +1,80 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { navLinks, siteProfile } from "@/data/portfolioData";
+
+export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-[#E5E7EB]/90 bg-[#FAF9F6]/85 backdrop-blur-md"
+          : "border-b border-transparent bg-[#FAF9F6]/60"
+      }`}
+    >
+      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-8">
+        <a
+          href="#"
+          className="font-serif text-xl tracking-tight text-[#111827] transition-colors hover:text-[#3B5B6B]"
+        >
+          {siteProfile.name}
+        </a>
+
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+          {navLinks.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium text-[#4B5563] transition-colors duration-200 hover:text-[#111827]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#111827] transition-colors hover:border-[#3B5B6B]/50 md:hidden"
+        >
+          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        </button>
+      </div>
+
+      {mobileOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="border-t border-[#E5E7EB] bg-[#FAF9F6]/95 px-6 py-4 backdrop-blur-md md:hidden"
+        >
+          <div className="flex flex-col gap-3">
+            {navLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-1 text-sm font-medium text-[#4B5563] transition-colors hover:text-[#111827]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
