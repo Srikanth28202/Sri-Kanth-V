@@ -3,19 +3,21 @@ export interface NavItem {
   href: string;
 }
 
-export type ProjectCategory = "AI/ML" | "Data Analytics" | "Web";
+export type ProjectCategory = "AI & ML" | "Full-Stack Web" | "Data Analytics";
+
+export type ProjectStatus = "In Progress" | "Proposed Project";
 
 export interface ProjectItem {
   id: string;
   title: string;
   categories: ProjectCategory[];
+  status?: ProjectStatus;
   description: string;
   overview: string;
   highlights: string[];
   tags: string[];
   githubUrl?: string;
   liveUrl?: string;
-  year?: string;
 }
 
 export interface TimelineItem {
@@ -92,7 +94,7 @@ export const navLinks: NavItem[] = [
 
 export const heroStats: HeroStatItem[] = [
   { value: "8.66 CGPA", label: "SJC Institute of Technology" },
-  { value: "5+ Core Projects", label: "AI/ML & Analytics" },
+  { value: "12+ Projects", label: "AI/ML, Web & Analytics" },
   { value: "2+ Industry Internships", label: "Artsy Tech & Anudip" },
 ];
 
@@ -108,133 +110,211 @@ export const skills: SkillItem[] = [
 
 export const projectCategories: Array<"All" | ProjectCategory> = [
   "All",
-  "AI/ML",
+  "AI & ML",
+  "Full-Stack Web",
   "Data Analytics",
-  "Web",
 ];
 
 export const projects: ProjectItem[] = [
   {
-    id: "bharatagri-360",
-    title: "BharatAgri 360",
-    categories: ["Data Analytics"],
+    id: "smart-greenhouse-monitoring-system",
+    title: "Smart Greenhouse Monitoring System",
+    categories: ["AI & ML"],
     description:
-      "Karnataka agricultural analytics dashboard built with Power BI, Power Query, and DAX across crop production, APMC prices, and rainfall datasets.",
+      "Developed an IoT-based smart greenhouse system using ESP32 to monitor environmental conditions and support automated agricultural monitoring. Integrated a machine learning-based leaf disease detection approach.",
     overview:
-      "An end-to-end agricultural intelligence dashboard unifying multi-year Karnataka crop yield, APMC market pricing, and district-level rainfall records into an interactive analytical view.",
+      "An integrated hardware-and-AI agricultural monitoring setup pairing ESP32 environmental telemetry with an image-based machine learning classifier for early leaf disease detection.",
     highlights: [
-      "Cleaned and modeled multi-source agricultural datasets with Power Query.",
-      "Authored custom DAX measures for seasonal yield comparisons and price variance.",
-      "Designed executive drill-downs across districts, crops, and market trends.",
+      "Collected real-time greenhouse environmental telemetry using ESP32 sensors.",
+      "Supported automated agricultural monitoring workflows based on sensor thresholds.",
+      "Integrated image processing and machine learning models to detect leaf diseases.",
     ],
-    tags: ["Power BI", "Power Query", "DAX", "Data Analytics"],
-    githubUrl: "https://github.com/Srikanth28202",
-    liveUrl: "",
-    year: "2025",
-  },
-  {
-    id: "my-ai-class",
-    title: "MY AI CLASS",
-    categories: ["AI/ML", "Web"],
-    description:
-      "Autonomous AI-powered virtual classroom integrating multiple LLM APIs for personalized lessons, slides, and interactive Q&A.",
-    overview:
-      "An interactive virtual learning environment where autonomous AI workflows adapt lesson pacing, generate structured slides, and respond to student questions in real time.",
-    highlights: [
-      "Orchestrated multiple LLM APIs for curriculum generation and Q&A handling.",
-      "Structured dynamic slide synthesis tailored to learner level and topic.",
-      "Built a clean web interface focused on distraction-free study sessions.",
-    ],
-    tags: ["LLM APIs", "Python", "Next.js", "EdTech"],
-    githubUrl: "https://github.com/Srikanth28202",
-    liveUrl: "",
-    year: "2025",
+    tags: ["Python", "ESP32", "IoT", "Machine Learning", "Image Processing"],
   },
   {
     id: "multilingual-voice-agent",
     title: "Multilingual Voice Agent",
-    categories: ["AI/ML"],
+    categories: ["AI & ML"],
     description:
-      "Real-time multilingual voice application combining Speech-to-Text, contextual translation, and natural Text-to-Speech synthesis.",
+      "Developed an AI-powered multilingual voice agent integrating speech recognition, language translation, and text-to-speech to enable multilingual voice interactions.",
     overview:
-      "A low-latency conversational voice pipeline enabling natural cross-language dialogue by connecting automatic speech recognition, translation, and speech synthesis.",
+      "An end-to-end conversational voice pipeline uniting automatic speech recognition, neural translation, and text-to-speech synthesis for seamless cross-language voice interactions.",
     highlights: [
-      "Integrated Speech-to-Text, translation, and Text-to-Speech in a unified pipeline.",
-      "Built FastAPI backend endpoints for responsive audio streaming and processing.",
-      "Focused on clear conversational turn-taking across multiple spoken languages.",
+      "Connected Speech-to-Text, language translation, and Text-to-Speech in one flow.",
+      "Applied NLP and machine learning techniques for accurate intent and language handling.",
+      "Enabled responsive multilingual voice conversations across supported languages.",
     ],
-    tags: ["Speech-to-Text", "Translation", "Text-to-Speech", "FastAPI"],
-    githubUrl: "https://github.com/Srikanth28202",
-    liveUrl: "",
-    year: "2025",
+    tags: [
+      "Python",
+      "Speech-to-Text",
+      "NLP",
+      "Machine Learning",
+      "Translation",
+      "Text-to-Speech",
+    ],
+  },
+  {
+    id: "agrisarathi-ai",
+    title: "AgriSarathi AI",
+    categories: ["AI & ML"],
+    description:
+      "Developed an AI-powered agricultural platform providing crop recommendations, MSP/WPI price predictions, explainable AI insights, and multilingual assistance to support farmers in data-driven decision-making.",
+    overview:
+      "A farmer-centric agricultural intelligence platform combining predictive modeling, explainable AI transparency, and multilingual support to guide crop and market decisions.",
+    highlights: [
+      "Built ML-driven crop recommendation and MSP/WPI price forecasting pipelines.",
+      "Integrated SHAP explainability to surface clear reasoning behind model predictions.",
+      "Added multilingual NLP assistance for accessible farmer decision-making.",
+    ],
+    tags: ["Python", "Machine Learning", "SHAP", "Predictive Analytics", "NLP"],
+  },
+  {
+    id: "my-ai-class",
+    title: "MY AI CLASS – Autonomous AI-Powered Learning Platform",
+    categories: ["AI & ML"],
+    description:
+      "Developed an AI-powered virtual classroom integrating multiple LLM APIs, enabling users to connect and interact with different AI models as personalized learning assistants. Implemented AI-driven content generation for presentation slides, audio lessons, interactive Q&A sessions, and automated assessments for self-paced learning.",
+    overview:
+      "An autonomous virtual classroom unifying multiple LLM APIs so learners can study with tailored AI assistants, generated slide decks, audio lessons, interactive Q&A, and automated assessments.",
+    highlights: [
+      "Integrated multiple LLM APIs via REST APIs for flexible model selection and tutoring.",
+      "Engineered prompt workflows to generate structured slides, audio lessons, and quizzes.",
+      "Built interactive Q&A and automated assessment flows for self-paced learning.",
+    ],
+    tags: [
+      "LLM APIs",
+      "AI Integration",
+      "REST APIs",
+      "Prompt Engineering",
+      "AI-Powered Content Generation",
+    ],
+  },
+  {
+    id: "keccta-in",
+    title: "KECCTA.in – Chemistry Teachers Association Portal",
+    categories: ["Full-Stack Web"],
+    description:
+      "Developed a professional web platform for a chemistry teachers' association, incorporating membership management, administrative functionality, and payment integration. Worked on technical SEO, sitemap configuration, and Google indexing.",
+    overview:
+      "A full-stack association portal built with Next.js and MongoDB featuring member onboarding, admin workflows, media storage, Razorpay payments, and clean technical SEO for Google Search indexing.",
+    highlights: [
+      "Built membership management and administrative workflows backed by MongoDB and Cloudinary.",
+      "Integrated Razorpay payment flows and deployed cleanly on Vercel.",
+      "Configured XML sitemaps, canonical metadata, and technical SEO for Google indexing.",
+    ],
+    tags: ["Next.js", "JavaScript", "MongoDB", "Cloudinary", "Razorpay", "Vercel"],
+    liveUrl: "https://keccta.in",
+  },
+  {
+    id: "nagaraseva-com",
+    title: "Nagaraseva.com – Municipal Services Platform",
+    categories: ["Full-Stack Web"],
+    description:
+      "Contributed to the development of a digital platform for Doddaballapura Municipality, supporting online access to municipal information and citizen services.",
+    overview:
+      "A civic digital services portal built for Doddaballapura Municipality to make municipal information and citizen-facing service workflows easier to access online.",
+    highlights: [
+      "Developed responsive web interfaces and backend integration for municipal service pages.",
+      "Structured citizen service information for clarity and reliable online access.",
+      "Delivered production updates supporting municipal operations.",
+    ],
+    tags: ["Web Development", "JavaScript", "Backend Integration"],
+    liveUrl: "https://nagaraseva.com",
+  },
+  {
+    id: "gold-mitra",
+    title: "Gold Mitra – Gold Buyer Management System",
+    categories: ["Full-Stack Web"],
+    description:
+      "Developed a gold buyer record management application to maintain customer information, manage transaction records, and generate printable forms for business operations.",
+    overview:
+      "A practical business operations web application built for gold buyers to track customer profiles, maintain structured transaction histories, and print formatted records.",
+    highlights: [
+      "Implemented structured customer and transaction record management.",
+      "Built clean, print-ready document forms tailored to daily business workflows.",
+      "Streamlined lookup and record accuracy with database-backed storage.",
+    ],
+    tags: ["Web Technologies", "Database Management", "JavaScript"],
+  },
+  {
+    id: "chitrakatha",
+    title: "Chitrakatha (ಚಿತ್ರಕಥಾ) – Storytelling Subscription Platform",
+    categories: ["Full-Stack Web"],
+    description:
+      "Developed a bilingual Kannada-English subscription platform offering curated storytelling and creative activity boxes, with subscription management, coupon functionality, and online payment integration.",
+    overview:
+      "A bilingual Kannada-English e-commerce and subscription platform built with Next.js and TypeScript for curated storytelling and creative activity boxes.",
+    highlights: [
+      "Built a responsive bilingual (Kannada & English) storefront with Next.js, TypeScript, and Tailwind CSS.",
+      "Implemented subscription management and promotional coupon workflows.",
+      "Integrated online checkout and payment processing with Razorpay.",
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Razorpay"],
+  },
+  {
+    id: "realstart-in",
+    title: "RealStart.in – Real Estate Platform",
+    categories: ["Full-Stack Web"],
+    description:
+      "Developed a real estate website focused on property buying and selling, helping users explore property listings and connect with real estate opportunities. Worked on website development and search engine optimization to improve online visibility.",
+    overview:
+      "A responsive real estate discovery platform enabling buyers and sellers to browse property listings while strengthening organic discoverability through technical and on-page SEO.",
+    highlights: [
+      "Designed and built responsive property browsing and inquiry experiences.",
+      "Structured property listings for clear navigation across desktop and mobile.",
+      "Implemented SEO improvements to strengthen search engine visibility.",
+    ],
+    tags: ["Web Development", "JavaScript", "SEO", "Responsive Design"],
+    liveUrl: "https://realstart.in",
+  },
+  {
+    id: "bharatagri-360",
+    title: "BharatAgri 360 – Agricultural Data Analytics Dashboard",
+    categories: ["Data Analytics"],
+    status: "In Progress",
+    description:
+      "Developing an interactive Power BI dashboard to analyse agricultural data, combining crop production, commodity prices, and rainfall information to identify trends and generate actionable business insights.",
+    overview:
+      "An interactive Power BI analytics workspace modeling multi-dimensional crop yield, APMC commodity prices, and rainfall datasets into a structured star schema.",
+    highlights: [
+      "Modeled agricultural, pricing, and rainfall tables using a Star Schema in Power BI.",
+      "Cleaned and transformed raw spreadsheets with Power Query and Excel.",
+      "Authored DAX measures to uncover seasonal trends and actionable insights.",
+    ],
+    tags: ["Power BI", "Power Query", "DAX", "Excel", "Data Modelling", "Star Schema"],
   },
   {
     id: "weather-pattern-prediction",
     title: "Weather Pattern Prediction",
-    categories: ["AI/ML", "Data Analytics"],
+    categories: ["Data Analytics"],
     description:
-      "Time series forecasting model built with SARIMA to analyze seasonal trends and predict future weather patterns against baseline models.",
+      "Worked on a time-series forecasting project to analyse historical weather patterns and predict future trends using statistical forecasting techniques.",
     overview:
-      "A statistical time-series forecasting study analyzing historical meteorological observations, seasonal decomposition, and stationarity to project future weather behavior.",
+      "A statistical time-series forecasting project analyzing historical weather records, seasonality, and trend components using SARIMA modeling in Python.",
     highlights: [
-      "Applied seasonal decomposition and stationarity diagnostics on historical series.",
-      "Tuned SARIMA parameters and benchmarked forecasts against baseline models.",
-      "Evaluated error metrics and visualized multi-horizon confidence intervals.",
+      "Prepared and explored multi-period historical weather time series in Pandas.",
+      "Analyzed seasonal patterns, stationarity, and autocorrelation structure.",
+      "Built and evaluated SARIMA forecasting models for future weather trends.",
     ],
-    tags: ["Python", "Pandas", "Statsmodels", "Scikit-learn"],
-    githubUrl: "https://github.com/Srikanth28202",
-    liveUrl: "",
-    year: "2025",
+    tags: ["Python", "Pandas", "Time Series Analysis", "SARIMA"],
   },
   {
-    id: "nagaraseva-com",
-    title: "Nagaraseva.com",
-    categories: ["Web"],
+    id: "icc-cricket-performance-analytics",
+    title: "ICC Cricket Performance Analytics",
+    categories: ["Data Analytics"],
+    status: "In Progress",
     description:
-      "Web development and digital solutions supporting municipal services and user experience for Doddaballapura Municipality (via Tattvasphere Technologies LLP).",
+      "Conceptualized a cricket analytics dashboard to analyse player performance across batting, bowling, and fielding statistics in different cricket formats.",
     overview:
-      "A civic-focused web platform developed with Tattvasphere Technologies LLP to streamline digital access to municipal information and citizen service workflows for Doddaballapura Municipality.",
+      "A multi-format cricket intelligence dashboard comparing player impact across batting, bowling, and fielding metrics using Power BI and DAX.",
     highlights: [
-      "Delivered responsive, accessible interfaces tailored for everyday civic users.",
-      "Structured municipal service pages for clear navigation and fast loading.",
-      "Collaborated on production deployment and maintainability standards.",
+      "Structured multi-format match statistics across batting, bowling, and fielding.",
+      "Applied Power Query transformations on curated Excel datasets.",
+      "Designed DAX performance indicators for cross-format player comparisons.",
     ],
-    tags: ["Web Development", "Full-Stack"],
-    githubUrl: "",
-    liveUrl: "https://nagaraseva.com",
-    year: "2026",
+    tags: ["Power BI", "Excel", "Power Query", "DAX"],
   },
-  {
-    id: "keccta-in",
-    title: "KECCTA.in",
-    categories: ["Web"],
-    description:
-      "Next.js website optimization resolving sitemap issues, canonical URLs, and technical SEO elements for Google Search indexing.",
-    overview:
-      "A focused technical SEO and Next.js engineering engagement aimed at ensuring clean crawlability, proper canonicalization, and reliable search engine indexing.",
-    highlights: [
-      "Resolved XML sitemap generation and route discovery issues in Next.js.",
-      "Standardized canonical URLs, metadata tags, and robots directives.",
-      "Improved overall search indexing readiness and technical site health.",
-    ],
-    tags: ["Next.js", "React.js", "Technical SEO"],
-    githubUrl: "",
-    liveUrl: "https://keccta.in",
-    year: "2026",
-  },
-  // Add future projects below using the ProjectItem shape:
-  // {
-  //   id: "project-slug",
-  //   title: "Project Title",
-  //   categories: ["AI/ML"],
-  //   description: "Two-line summary of the problem solved and architecture.",
-  //   overview: "Detailed context for the modal view.",
-  //   highlights: ["Key outcome 1", "Key outcome 2"],
-  //   tags: ["Tech 1", "Tech 2"],
-  //   githubUrl: "https://github.com/Srikanth28202/...",
-  //   liveUrl: "https://...",
-  //   year: "2026",
-  // },
+  // Add future projects below using the ProjectItem shape.
 ];
 
 export const experience: TimelineItem[] = [

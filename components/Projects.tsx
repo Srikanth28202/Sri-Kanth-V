@@ -53,7 +53,7 @@ export function Projects() {
               </h2>
             </div>
             <p className="max-w-sm font-sans text-[16px] leading-[1.6] text-[#4B5563]">
-              A curated selection of analytics dashboards, AI systems, forecasting models, and production web platforms.
+              Applied AI &amp; ML systems, full-stack web platforms, and Power BI &amp; forecasting analytics.
             </p>
           </div>
 
@@ -105,22 +105,22 @@ export function Projects() {
                   onClick={() => setSelectedProject(project)}
                   className="flex flex-1 cursor-pointer flex-col text-left focus:outline-none"
                 >
-                  <div className="flex w-full items-start justify-between gap-3">
+                  <div className="flex w-full items-start justify-between gap-2">
                     <span className="font-mono text-[12px] font-medium tracking-[0.06em] text-[#1E3A5F] uppercase">
                       {project.categories.join(" · ")}
                     </span>
-                    {project.year && (
-                      <span className="shrink-0 font-mono text-[12px] font-medium text-[#6B7280]">
-                        {project.year}
+                    {project.status && (
+                      <span className="shrink-0 rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1E3A5F]">
+                        {project.status}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="mt-2 font-serif text-2xl leading-[1.05] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#1E3A5F]">
+                  <h3 className="mt-2.5 font-serif text-2xl leading-[1.2] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#1E3A5F]">
                     {project.title}
                   </h3>
 
-                  <p className="mt-3 line-clamp-3 font-sans text-[16px] leading-[1.6] text-[#4B5563]">
+                  <p className="mt-3 line-clamp-3 font-sans text-[15px] leading-[1.6] text-[#4B5563]">
                     {project.description}
                   </p>
 
@@ -136,9 +136,21 @@ export function Projects() {
                   </div>
                 </button>
 
-                <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#E5E7EB] pt-4 text-xs font-medium">
+                <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#E5E7EB] pt-4 font-mono text-[12px] font-medium">
                   <div className="flex items-center gap-4">
-                    {project.githubUrl ? (
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[#1E3A5F] transition-colors hover:text-[#111827]"
+                      >
+                        <span>Visit Site</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      </a>
+                    )}
+
+                    {project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
@@ -148,38 +160,13 @@ export function Projects() {
                         <Github className="h-3.5 w-3.5" strokeWidth={1.75} />
                         <span>GitHub</span>
                       </a>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 text-[#9CA3AF]">
-                        <Github className="h-3.5 w-3.5" strokeWidth={1.75} />
-                        <span>GitHub</span>
-                      </span>
-                    )}
-
-                    {project.liveUrl ? (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#1E3A5F] transition-colors hover:text-[#111827]"
-                      >
-                        <span>Live</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      </a>
-                    ) : (
-                      <span
-                        title="Live link placeholder"
-                        className="inline-flex items-center gap-1 text-[#9CA3AF]"
-                      >
-                        <span>Live</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      </span>
                     )}
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827]"
+                    className="ml-auto cursor-pointer text-[#4B5563] transition-colors hover:text-[#111827]"
                   >
                     Details →
                   </button>
@@ -213,13 +200,19 @@ export function Projects() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
-                    {selectedProject.categories.join(" · ")}
-                    {selectedProject.year ? ` · ${selectedProject.year}` : ""}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
+                      {selectedProject.categories.join(" · ")}
+                    </p>
+                    {selectedProject.status && (
+                      <span className="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1E3A5F]">
+                        {selectedProject.status}
+                      </span>
+                    )}
+                  </div>
                   <h3
                     id="project-modal-title"
-                    className="mt-2 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-4xl"
+                    className="mt-2 font-serif text-3xl leading-[1.15] tracking-[-0.02em] text-[#111827] sm:text-4xl"
                   >
                     {selectedProject.title}
                   </h3>
@@ -240,7 +233,7 @@ export function Projects() {
                   Overview
                 </p>
                 <p className="mt-2 font-sans text-[16px] leading-[1.6] text-[#4B5563]">
-                  {selectedProject.overview}
+                  {selectedProject.description}
                 </p>
               </div>
 
@@ -282,40 +275,33 @@ export function Projects() {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#E5E7EB] pt-5">
-                {selectedProject.githubUrl ? (
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1E3A5F]"
-                  >
-                    <Github className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    <span>View on GitHub</span>
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#9CA3AF]">
-                    <Github className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    <span>Private / Client Repository</span>
-                  </span>
-                )}
+              {(selectedProject.liveUrl || selectedProject.githubUrl) && (
+                <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#E5E7EB] pt-5">
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] px-4 py-2 font-mono text-[12px] font-medium text-white transition-colors hover:bg-[#1E3A5F]"
+                    >
+                      <span>Visit Site</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    </a>
+                  )}
 
-                {selectedProject.liveUrl ? (
-                  <a
-                    href={selectedProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#1E3A5F] transition-colors hover:border-[#1E3A5F] hover:text-[#111827]"
-                  >
-                    <span>Live Demo</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#9CA3AF]">
-                    <span>Live Demo (Coming Soon)</span>
-                  </span>
-                )}
-              </div>
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 font-mono text-[12px] font-medium text-[#1E3A5F] transition-colors hover:border-[#1E3A5F] hover:text-[#111827]"
+                    >
+                      <Github className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      <span>View on GitHub</span>
+                    </a>
+                  )}
+                </div>
+              )}
             </motion.div>
           </motion.div>
         )}
