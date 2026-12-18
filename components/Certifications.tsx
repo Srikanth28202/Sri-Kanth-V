@@ -60,7 +60,7 @@ export function Certifications() {
     <section
       id="certifications"
       ref={sectionRef}
-      className="relative scroll-mt-20 border-b border-[#E5E7EB]/70 bg-[#FAF9F6] py-20 lg:py-24"
+      className="relative scroll-mt-20 border-b border-[#E5E7EB]/80 bg-[#FAF9F6] py-20 lg:py-24"
     >
       {/* Ultra-faint dot texture behind header */}
       <div
@@ -76,9 +76,17 @@ export function Certifications() {
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
-                Credentials
-              </p>
+              <div className="flex items-baseline gap-3">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-2xl font-normal tracking-[-0.02em] text-[#1E3A5F]/25 select-none sm:text-3xl"
+                >
+                  04
+                </span>
+                <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
+                  Credentials
+                </p>
+              </div>
               <h2 className="mt-2 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-4xl">
                 Certifications
               </h2>

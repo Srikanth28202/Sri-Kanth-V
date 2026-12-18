@@ -28,16 +28,34 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="scroll-mt-20 bg-white py-20 lg:py-24"
+      className="relative scroll-mt-20 overflow-hidden bg-white py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+      {/* Subtle tactile dot-grid background texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_90%_85%_at_50%_50%,#000_55%,transparent_100%)]"
+        style={{
+          backgroundImage: "radial-gradient(#CBD5E1 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <Reveal>
           <div className="grid grid-cols-1 items-start gap-12 border-b border-[#E5E7EB] pb-16 lg:grid-cols-12">
             {/* Left Column: Connect Copy & Direct Links */}
             <div className="lg:col-span-6">
-              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
-                Contact
-              </p>
+              <div className="flex items-baseline gap-3">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-2xl font-normal tracking-[-0.02em] text-[#1E3A5F]/25 select-none sm:text-3xl"
+                >
+                  05
+                </span>
+                <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
+                  Contact
+                </p>
+              </div>
               <h2 className="mt-2 font-serif text-4xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-5xl">
                 Let&apos;s connect.
               </h2>

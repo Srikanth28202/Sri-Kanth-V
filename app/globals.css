@@ -42,3 +42,22 @@
   background-color: rgba(30, 58, 95, 0.14);
   color: #111827;
 }
+
+@keyframes tech-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-tech-marquee {
+  display: flex;
+  width: max-content;
+  animation: tech-marquee 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-tech-marquee {
+  animation-play-state: paused;
+}

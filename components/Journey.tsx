@@ -30,15 +30,23 @@ export function Journey() {
   return (
     <section
       id="journey"
-      className="scroll-mt-20 border-b border-[#E5E7EB]/70 bg-white py-20 lg:py-24"
+      className="scroll-mt-20 border-b border-[#E5E7EB]/80 bg-white py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
-                Experience &amp; Journey
-              </p>
+              <div className="flex items-baseline gap-3">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-2xl font-normal tracking-[-0.02em] text-[#1E3A5F]/25 select-none sm:text-3xl"
+                >
+                  03
+                </span>
+                <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
+                  Experience &amp; Journey
+                </p>
+              </div>
               <h2 className="mt-2 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-4xl">
                 Where I&apos;ve learned &amp; contributed.
               </h2>
@@ -59,12 +67,13 @@ export function Journey() {
             <ol className="relative border-l border-[#E5E7EB]">
               {timeline.map((item, index) => {
                 const isActive = item.period.toLowerCase().includes("ongoing");
+                const isEducation = item.category === "education";
 
                 return (
                   <Reveal
                     key={item.id}
                     delay={index * 0.04}
-                    className="relative pb-6 pl-7 last:pb-0"
+                    className="relative pb-5 pl-7 last:pb-0"
                   >
                     <span
                       aria-hidden="true"
@@ -73,22 +82,33 @@ export function Journey() {
                       }`}
                     />
 
-                    <div className="rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-5 transition-all duration-300 hover:border-[#1E3A5F]/40 hover:bg-white hover:shadow-sm">
-                      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                        <h3 className="font-serif text-xl leading-[1.15] tracking-[-0.02em] text-[#111827]">
-                          {item.organization}
-                        </h3>
-                        <span className="inline-flex w-fit shrink-0 rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-[0.06em] text-[#1E3A5F] uppercase">
+                    <div className="group relative overflow-hidden rounded-xl border border-[#E5E7EB] bg-white p-5 transition-all duration-300 before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-[#1E3A5F] before:opacity-0 before:transition-opacity before:duration-300 hover:border-[#1E3A5F]/40 hover:shadow-sm hover:before:opacity-100">
+                      <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-start">
+                        <div className="flex items-start gap-3">
+                          <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] text-[#1E3A5F]">
+                            {isEducation ? (
+                              <GraduationCap className="h-4 w-4" strokeWidth={1.75} />
+                            ) : (
+                              <Briefcase className="h-4 w-4" strokeWidth={1.75} />
+                            )}
+                          </span>
+                          <div>
+                            <h3 className="font-serif text-xl leading-[1.15] tracking-[-0.02em] text-[#111827]">
+                              {item.organization}
+                            </h3>
+                            <p className="mt-1 font-sans text-sm font-medium text-[#1E3A5F]">
+                              {item.role}
+                            </p>
+                          </div>
+                        </div>
+
+                        <span className="inline-flex w-fit shrink-0 rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-[0.06em] text-[#1E3A5F] uppercase">
                           {item.period}
                         </span>
                       </div>
 
-                      <p className="mt-1.5 font-sans text-sm font-medium text-[#1E3A5F]">
-                        {item.role}
-                      </p>
-
                       {item.summary && (
-                        <p className="mt-2.5 font-sans text-[15px] leading-[1.6] text-[#4B5563]">
+                        <p className="mt-3 font-sans text-[15px] leading-[1.6] text-[#4B5563]">
                           {item.summary}
                         </p>
                       )}
@@ -98,7 +118,7 @@ export function Journey() {
                           {item.highlights.map((highlight) => (
                             <span
                               key={highlight}
-                              className="rounded-md border border-[#E5E7EB] bg-white px-2.5 py-0.5 font-mono text-[12px] text-[#4B5563]"
+                              className="rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[12px] text-[#4B5563]"
                             >
                               {highlight}
                             </span>
@@ -121,9 +141,9 @@ export function Journey() {
             <div className="space-y-4">
               {leadership.map((item, index) => (
                 <Reveal key={item.id} delay={index * 0.05}>
-                  <div className="rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1E3A5F]/40 hover:bg-white hover:shadow-sm">
+                  <div className="rounded-xl border border-[#E5E7EB] bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1E3A5F]/40 hover:shadow-sm">
                     <div className="flex items-start gap-3.5">
-                      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white">
+                      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#FAF9F6]">
                         <LeadershipIcon icon={item.icon} />
                       </span>
                       <div className="min-w-0 flex-1">

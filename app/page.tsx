@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { Journey } from "@/components/Journey";
 import { Navbar } from "@/components/Navbar";
 import { Projects } from "@/components/Projects";
+import { TechMarquee } from "@/components/TechMarquee";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <TechMarquee />
         <About />
         <Projects />
         <Journey />

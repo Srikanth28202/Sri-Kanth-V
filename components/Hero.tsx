@@ -13,15 +13,14 @@ import { heroStats, siteProfile } from "@/data/portfolioData";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-[#E5E7EB]/70 bg-[#FAF9F6] py-20 lg:py-24">
-      {/* Subtle graph-paper background texture */}
+    <section className="relative overflow-hidden border-b border-[#E5E7EB]/80 bg-[#FAF9F6] py-20 lg:py-24">
+      {/* Subtle tactile dot-grid background texture */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-35 [mask-image:radial-gradient(ellipse_85%_80%_at_50%_45%,#000_55%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_85%_80%_at_50%_45%,#000_55%,transparent_100%)]"
         style={{
-          backgroundImage:
-            "linear-gradient(to right, #E5E7EB 1px, transparent 1px), linear-gradient(to bottom, #E5E7EB 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
+          backgroundImage: "radial-gradient(#CBD5E1 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
         }}
       />
 
@@ -132,6 +131,11 @@ export function Hero() {
           className="lg:col-span-5"
         >
           <div className="relative mx-auto max-w-sm lg:ml-auto lg:max-w-[420px]">
+            {/* Ultra-soft ambient radial glow behind portrait */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-6 rounded-full bg-[#1E3A5F]/[0.05] blur-3xl"
+            />
             {/* Portrait frame */}
             <div className="relative overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white p-2 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.22)]">
               <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-xl bg-[#F3F1EC]">

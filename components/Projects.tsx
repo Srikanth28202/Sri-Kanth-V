@@ -11,6 +11,106 @@ import {
   type ProjectItem,
 } from "@/data/portfolioData";
 
+function ProjectHeaderPreview({ project }: { project: ProjectItem }) {
+  if (project.previewType === "browser") {
+    const label = project.previewLabel || project.title;
+
+    return (
+      <div
+        aria-hidden="true"
+        className="flex h-28 w-full flex-col justify-between border-b border-[#E5E7EB] bg-[#F8FAFC] p-3.5"
+      >
+        <div className="flex items-center justify-between rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5">
+          <div className="flex items-center gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#CBD5E1]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#CBD5E1]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#CBD5E1]" />
+          </div>
+          <span className="truncate font-mono text-[10px] font-medium text-[#6B7280]">
+            {label}
+          </span>
+          <span className="w-4" />
+        </div>
+
+        <div className="space-y-1.5 px-1">
+          <div className="h-2 w-2/3 rounded-full bg-[#1E3A5F]/15" />
+          <div className="grid grid-cols-3 gap-2 pt-0.5">
+            <div className="h-6 rounded border border-[#E5E7EB] bg-white/90" />
+            <div className="h-6 rounded border border-[#E5E7EB] bg-white/90" />
+            <div className="h-6 rounded border border-[#E5E7EB] bg-white/90" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (project.previewType === "bars") {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex h-28 w-full items-end justify-center border-b border-[#E5E7EB] bg-[#F8FAFC] px-6 pb-4 pt-5"
+      >
+        <svg viewBox="0 0 240 68" className="h-full w-full text-[#1E3A5F]/20" fill="none">
+          <line x1="8" y1="62" x2="232" y2="62" stroke="currentColor" strokeWidth="1" />
+          <rect x="24" y="34" width="22" height="28" rx="3" fill="currentColor" />
+          <rect x="60" y="20" width="22" height="42" rx="3" fill="currentColor" />
+          <rect x="96" y="28" width="22" height="34" rx="3" fill="currentColor" />
+          <rect x="132" y="12" width="22" height="50" rx="3" fill="currentColor" />
+          <rect x="168" y="24" width="22" height="38" rx="3" fill="currentColor" />
+          <rect x="204" y="8" width="22" height="54" rx="3" fill="currentColor" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (project.previewType === "nodes") {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex h-28 w-full items-center justify-center border-b border-[#E5E7EB] bg-[#F8FAFC] px-6 py-4"
+      >
+        <svg viewBox="0 0 240 72" className="h-full w-full text-[#1E3A5F]/20" fill="none">
+          <path
+            d="M28 36 L88 16 L152 24 L212 36 M28 36 L88 56 L152 48 L212 36 M88 16 L152 48 M88 56 L152 24"
+            stroke="currentColor"
+            strokeWidth="1.4"
+          />
+          <circle cx="28" cy="36" r="5" fill="currentColor" />
+          <circle cx="88" cy="16" r="5" fill="currentColor" />
+          <circle cx="88" cy="56" r="5" fill="currentColor" />
+          <circle cx="152" cy="24" r="5" fill="currentColor" />
+          <circle cx="152" cy="48" r="5" fill="currentColor" />
+          <circle cx="212" cy="36" r="6" fill="currentColor" />
+        </svg>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-28 w-full items-center justify-center border-b border-[#E5E7EB] bg-[#F8FAFC] px-6 py-4"
+    >
+      <svg viewBox="0 0 240 68" className="h-full w-full text-[#1E3A5F]/20" fill="none">
+        <path
+          d="M8 52 C42 48, 56 26, 88 30 C120 34, 134 16, 168 20 C194 23, 210 10, 232 12"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M8 52 C42 48, 56 26, 88 30 C120 34, 134 16, 168 20 C194 23, 210 10, 232 12 L232 62 L8 62 Z"
+          fill="currentColor"
+          fillOpacity="0.25"
+        />
+        <circle cx="88" cy="30" r="3.5" fill="currentColor" />
+        <circle cx="168" cy="20" r="3.5" fill="currentColor" />
+        <circle cx="232" cy="12" r="4" fill="currentColor" />
+      </svg>
+    </div>
+  );
+}
+
 export function Projects() {
   const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>("All");
   const [showAll, setShowAll] = useState(false);
@@ -59,7 +159,7 @@ export function Projects() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative scroll-mt-20 border-b border-[#E5E7EB]/70 bg-[#FAF9F6] py-20 lg:py-24"
+      className="relative scroll-mt-20 border-b border-[#E5E7EB]/80 bg-[#FAF9F6] py-20 lg:py-24"
     >
       {/* Ultra-faint dot texture behind header */}
       <div
@@ -75,9 +175,17 @@ export function Projects() {
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
-                Selected Work
-              </p>
+              <div className="flex items-baseline gap-3">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-2xl font-normal tracking-[-0.02em] text-[#1E3A5F]/25 select-none sm:text-3xl"
+                >
+                  02
+                </span>
+                <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
+                  Selected Work
+                </p>
+              </div>
               <h2 className="mt-2 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-4xl">
                 Featured Projects
               </h2>
@@ -128,79 +236,83 @@ export function Projects() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex h-full flex-col rounded-xl border border-[#E5E7EB] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#1E3A5F]/40 hover:shadow-md"
+                className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#1E3A5F]/40 hover:shadow-md"
               >
                 <button
                   type="button"
                   onClick={() => setSelectedProject(project)}
                   className="flex flex-1 cursor-pointer flex-col text-left focus:outline-none"
                 >
-                  <div className="flex w-full items-start justify-between gap-2">
-                    <span className="font-mono text-[12px] font-medium tracking-[0.06em] text-[#1E3A5F] uppercase">
-                      {project.categories.join(" · ")}
-                    </span>
-                    {project.status && (
-                      <span className="shrink-0 rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1E3A5F]">
-                        {project.status}
+                  <ProjectHeaderPreview project={project} />
+
+                  <div className="flex flex-1 flex-col p-6 pb-4">
+                    <div className="flex w-full items-start justify-between gap-2">
+                      <span className="font-mono text-[12px] font-medium tracking-[0.06em] text-[#1E3A5F] uppercase">
+                        {project.categories.join(" · ")}
                       </span>
-                    )}
-                  </div>
+                      {project.status && (
+                        <span className="shrink-0 rounded-full border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1E3A5F]">
+                          {project.status}
+                        </span>
+                      )}
+                    </div>
 
-                  <h3 className="mt-2.5 font-serif text-2xl leading-[1.2] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#1E3A5F]">
-                    {project.title}
-                  </h3>
+                    <h3 className="mt-2.5 font-serif text-2xl leading-[1.2] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#1E3A5F]">
+                      {project.title}
+                    </h3>
 
-                  <p className="mt-3 line-clamp-3 font-sans text-[15px] leading-[1.6] text-[#4B5563]">
-                    {project.description}
-                  </p>
+                    <p className="mt-3 line-clamp-3 font-sans text-[15px] leading-[1.6] text-[#4B5563]">
+                      {project.description}
+                    </p>
 
-                  <div className="mt-5 flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md bg-[#FAF9F6] px-2.5 py-1 font-mono text-[12px] font-medium text-[#4B5563] ring-1 ring-[#E5E7EB]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                    <div className="mt-5 flex flex-wrap gap-1.5">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md bg-[#FAF9F6] px-2.5 py-1 font-mono text-[12px] font-medium text-[#4B5563] ring-1 ring-[#E5E7EB]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </button>
 
-                <div className="mt-auto pt-6">
+                <div className="mt-auto px-6 pb-5 pt-2">
                   <div className="flex items-center justify-between gap-4 border-t border-[#E5E7EB] pt-4 font-mono text-[12px] font-medium">
-                  <div className="flex items-center gap-4">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#1E3A5F] transition-colors hover:text-[#111827]"
-                      >
-                        <span>Visit Site</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-                      </a>
-                    )}
+                    <div className="flex items-center gap-4">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[#1E3A5F] transition-colors hover:text-[#111827]"
+                        >
+                          <span>Visit Site</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        </a>
+                      )}
 
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#111827] transition-colors hover:text-[#1E3A5F]"
-                      >
-                        <Github className="h-3.5 w-3.5" strokeWidth={1.75} />
-                        <span>GitHub</span>
-                      </a>
-                    )}
-                  </div>
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[#111827] transition-colors hover:text-[#1E3A5F]"
+                        >
+                          <Github className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          <span>GitHub</span>
+                        </a>
+                      )}
+                    </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="ml-auto cursor-pointer text-[#4B5563] transition-colors hover:text-[#111827]"
-                  >
-                    Details →
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="ml-auto cursor-pointer text-[#4B5563] transition-colors hover:text-[#111827]"
+                    >
+                      Details →
+                    </button>
                   </div>
                 </div>
               </motion.article>

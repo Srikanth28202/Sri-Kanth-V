@@ -7,11 +7,18 @@ export type ProjectCategory = "AI & ML" | "Full-Stack Web" | "Data Analytics";
 
 export type ProjectStatus = "In Progress" | "Proposed Project";
 
+export interface CurrentFocusItem {
+  label: string;
+  value: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   categories: ProjectCategory[];
   status?: ProjectStatus;
+  previewLabel?: string;
+  previewType?: "browser" | "sparkline" | "bars" | "nodes";
   description: string;
   overview: string;
   highlights: string[];
@@ -129,6 +136,37 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+export const marqueeStack: string[] = [
+  "PYTHON",
+  "SQL",
+  "POWER BI",
+  "FASTAPI",
+  "NEXT.JS",
+  "REACT",
+  "SCIKIT-LEARN",
+  "PANDAS",
+  "MONGODB",
+  "SQL SERVER",
+  "DOCKER",
+  "DAX",
+  "NLP",
+];
+
+export const currentFocusItems: CurrentFocusItem[] = [
+  {
+    label: "Currently Building",
+    value: "BharatAgri 360 (Power BI)",
+  },
+  {
+    label: "Currently Training",
+    value: "Data & Business Analytics (Anudip)",
+  },
+  {
+    label: "Core Focus",
+    value: "Applied AI/ML & Analytics",
+  },
+];
+
 export const projectCategories: Array<"All" | ProjectCategory> = [
   "All",
   "AI & ML",
@@ -141,6 +179,7 @@ export const projects: ProjectItem[] = [
     id: "smart-greenhouse-monitoring-system",
     title: "Smart Greenhouse Monitoring System",
     categories: ["AI & ML"],
+    previewType: "nodes",
     description:
       "Developed an IoT-based smart greenhouse system using ESP32 to monitor environmental conditions and support automated agricultural monitoring. Integrated a machine learning-based leaf disease detection approach.",
     overview:
@@ -156,6 +195,7 @@ export const projects: ProjectItem[] = [
     id: "multilingual-voice-agent",
     title: "Multilingual Voice Agent",
     categories: ["AI & ML"],
+    previewType: "sparkline",
     description:
       "Developed an AI-powered multilingual voice agent integrating speech recognition, language translation, and text-to-speech to enable multilingual voice interactions.",
     overview:
@@ -178,6 +218,7 @@ export const projects: ProjectItem[] = [
     id: "agrisarathi-ai",
     title: "AgriSarathi AI",
     categories: ["AI & ML"],
+    previewType: "nodes",
     description:
       "Developed an AI-powered agricultural platform providing crop recommendations, MSP/WPI price predictions, explainable AI insights, and multilingual assistance to support farmers in data-driven decision-making.",
     overview:
@@ -193,6 +234,7 @@ export const projects: ProjectItem[] = [
     id: "my-ai-class",
     title: "MY AI CLASS – Autonomous AI-Powered Learning Platform",
     categories: ["AI & ML"],
+    previewType: "nodes",
     description:
       "Developed an AI-powered virtual classroom integrating multiple LLM APIs, enabling users to connect and interact with different AI models as personalized learning assistants. Implemented AI-driven content generation for presentation slides, audio lessons, interactive Q&A sessions, and automated assessments for self-paced learning.",
     overview:
@@ -214,6 +256,8 @@ export const projects: ProjectItem[] = [
     id: "keccta-in",
     title: "KECCTA.in – Chemistry Teachers Association Portal",
     categories: ["Full-Stack Web"],
+    previewType: "browser",
+    previewLabel: "keccta.in",
     description:
       "Developed a professional web platform for a chemistry teachers' association, incorporating membership management, administrative functionality, and payment integration. Worked on technical SEO, sitemap configuration, and Google indexing.",
     overview:
@@ -230,6 +274,8 @@ export const projects: ProjectItem[] = [
     id: "nagaraseva-com",
     title: "Nagaraseva.com – Municipal Services Platform",
     categories: ["Full-Stack Web"],
+    previewType: "browser",
+    previewLabel: "nagaraseva.com",
     description:
       "Contributed to the development of a digital platform for Doddaballapura Municipality, supporting online access to municipal information and citizen services.",
     overview:
@@ -246,6 +292,8 @@ export const projects: ProjectItem[] = [
     id: "gold-mitra",
     title: "Gold Mitra – Gold Buyer Management System",
     categories: ["Full-Stack Web"],
+    previewType: "browser",
+    previewLabel: "goldmitra.app",
     description:
       "Developed a gold buyer record management application to maintain customer information, manage transaction records, and generate printable forms for business operations.",
     overview:
@@ -261,6 +309,8 @@ export const projects: ProjectItem[] = [
     id: "chitrakatha",
     title: "Chitrakatha (ಚಿತ್ರಕಥಾ) – Storytelling Subscription Platform",
     categories: ["Full-Stack Web"],
+    previewType: "browser",
+    previewLabel: "chitrakatha.in",
     description:
       "Developed a bilingual Kannada-English subscription platform offering curated storytelling and creative activity boxes, with subscription management, coupon functionality, and online payment integration.",
     overview:
@@ -276,6 +326,8 @@ export const projects: ProjectItem[] = [
     id: "realstart-in",
     title: "RealStart.in – Real Estate Platform",
     categories: ["Full-Stack Web"],
+    previewType: "browser",
+    previewLabel: "realstart.in",
     description:
       "Developed a real estate website focused on property buying and selling, helping users explore property listings and connect with real estate opportunities. Worked on website development and search engine optimization to improve online visibility.",
     overview:
@@ -293,6 +345,7 @@ export const projects: ProjectItem[] = [
     title: "BharatAgri 360 – Agricultural Data Analytics Dashboard",
     categories: ["Data Analytics"],
     status: "In Progress",
+    previewType: "bars",
     description:
       "Developing an interactive Power BI dashboard to analyse agricultural data, combining crop production, commodity prices, and rainfall information to identify trends and generate actionable business insights.",
     overview:
@@ -308,6 +361,7 @@ export const projects: ProjectItem[] = [
     id: "weather-pattern-prediction",
     title: "Weather Pattern Prediction",
     categories: ["Data Analytics"],
+    previewType: "sparkline",
     description:
       "Worked on a time-series forecasting project to analyse historical weather patterns and predict future trends using statistical forecasting techniques.",
     overview:
@@ -324,6 +378,7 @@ export const projects: ProjectItem[] = [
     title: "ICC Cricket Performance Analytics",
     categories: ["Data Analytics"],
     status: "In Progress",
+    previewType: "bars",
     description:
       "Conceptualized a cricket analytics dashboard to analyse player performance across batting, bowling, and fielding statistics in different cricket formats.",
     overview:
