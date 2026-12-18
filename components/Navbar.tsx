@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowDown, Menu, X } from "lucide-react";
 import { navLinks, siteProfile } from "@/data/portfolioData";
@@ -28,9 +29,18 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-10 lg:px-12">
         <a
           href="#"
-          className="font-serif text-xl tracking-[-0.02em] leading-[1.05] text-[#111827] transition-colors hover:text-[#1E3A5F]"
+          className="inline-flex items-center gap-2.5 font-serif text-xl leading-[1.05] tracking-[-0.02em] text-[#111827] transition-colors hover:text-[#1E3A5F]"
         >
-          {siteProfile.name}
+          <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border border-[#E5E7EB] bg-[#F3F1EC]">
+            <Image
+              src={siteProfile.portraitSrc}
+              alt=""
+              fill
+              sizes="32px"
+              className="object-cover object-top"
+            />
+          </span>
+          <span>{siteProfile.name}</span>
         </a>
 
         <nav className="hidden items-center gap-7 font-sans md:flex" aria-label="Primary">
