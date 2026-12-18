@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { FileText, Menu, X } from "lucide-react";
 import { navLinks, siteProfile } from "@/data/portfolioData";
 
 export function Navbar() {
@@ -43,6 +43,15 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
+          <a
+            href={siteProfile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] transition-colors duration-200 hover:border-[#3B5B6B] hover:text-[#3B5B6B]"
+          >
+            <FileText className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />
+            <span>Resume</span>
+          </a>
         </nav>
 
         <button
@@ -72,6 +81,16 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
+            <a
+              href={siteProfile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#3B5B6B] hover:text-[#3B5B6B]"
+            >
+              <FileText className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />
+              <span>Resume</span>
+            </a>
           </div>
         </nav>
       )}

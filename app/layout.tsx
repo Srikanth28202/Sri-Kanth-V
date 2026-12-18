@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
-import { siteProfile } from "@/data/portfolioData";
+import { siteProfile, siteUrl } from "@/data/portfolioData";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -19,9 +19,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://sri-kanth-v.vercel.app"
-  ),
+  metadataBase: new URL(siteUrl),
   title: `${siteProfile.name} — AI/ML Engineer, Data Analyst & Developer`,
   description: siteProfile.shortBio,
   keywords: [
@@ -29,15 +27,29 @@ export const metadata: Metadata = {
     "AI/ML Engineer",
     "Data Analyst",
     "Software Developer",
+    "Full-Stack Developer",
     "Power BI",
     "Next.js",
     "Python",
+    "Machine Learning",
+    "BharatAgri 360",
+    "MY AI CLASS",
     "SJC Institute of Technology",
+    "Doddaballapura",
   ],
-  authors: [{ name: siteProfile.name }],
+  authors: [{ name: siteProfile.name, url: siteUrl }],
+  creator: siteProfile.name,
+  alternates: {
+    canonical: siteUrl,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: `${siteProfile.name} — Portfolio`,
+    title: `${siteProfile.name} — AI/ML Engineer, Data Analyst & Developer`,
     description: siteProfile.shortBio,
+    url: siteUrl,
     type: "website",
     locale: "en_IN",
     siteName: siteProfile.name,
@@ -52,10 +64,32 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteProfile.name} — Portfolio`,
+    title: `${siteProfile.name} — AI/ML Engineer, Data Analyst & Developer`,
     description: siteProfile.shortBio,
     images: [siteProfile.portraitSrc],
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteProfile.name,
+  url: siteUrl,
+  image: `${siteUrl}${siteProfile.portraitSrc}`,
+  jobTitle: siteProfile.roleLine,
+  description: siteProfile.shortBio,
+  email: `mailto:${siteProfile.email}`,
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "SJC Institute of Technology",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Doddaballapura",
+    addressRegion: "Karnataka",
+    addressCountry: "IN",
+  },
+  sameAs: [siteProfile.socials.linkedin, siteProfile.socials.github],
 };
 
 export default function RootLayout({
@@ -69,6 +103,10 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${plusJakartaSans.variable}`}
     >
       <body className="min-h-screen bg-[#FAF9F6] text-[#111827] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
       </body>
     </html>

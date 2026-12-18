@@ -1,7 +1,7 @@
 "use client";
 
 import { Reveal } from "@/components/Reveal";
-import { experience, journey } from "@/data/portfolioData";
+import { experience, journey, leadership } from "@/data/portfolioData";
 
 export function Journey() {
   const timeline = [...experience, ...journey];
@@ -77,6 +77,31 @@ export function Journey() {
                 );
               })}
             </ol>
+
+            <Reveal delay={0.12} className="mt-12 border-t border-[#E5E7EB] pt-10">
+              <p className="text-xs font-semibold tracking-[0.12em] text-[#3B5B6B] uppercase">
+                Leadership & Milestones
+              </p>
+
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {leadership.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-xl border border-[#E5E7EB] bg-white p-5 transition-colors duration-200 hover:border-[#3B5B6B]/45"
+                  >
+                    <h3 className="text-sm font-semibold text-[#111827]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-xs font-medium text-[#3B5B6B]">
+                      {item.organization}
+                    </p>
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#4B5563]">
+                      {item.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>

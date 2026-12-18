@@ -3,10 +3,15 @@ export interface NavItem {
   href: string;
 }
 
+export type ProjectCategory = "AI/ML" | "Data Analytics" | "Web";
+
 export interface ProjectItem {
   id: string;
   title: string;
+  categories: ProjectCategory[];
   description: string;
+  overview: string;
+  highlights: string[];
   tags: string[];
   githubUrl?: string;
   liveUrl?: string;
@@ -21,6 +26,13 @@ export interface TimelineItem {
   summary?: string;
   highlights?: string[];
   category: "experience" | "education";
+}
+
+export interface LeadershipItem {
+  id: string;
+  title: string;
+  organization: string;
+  summary: string;
 }
 
 export interface CertificationItem {
@@ -38,6 +50,8 @@ export interface SkillItem {
   category?: "Data & Analytics" | "AI & ML" | "Engineering";
 }
 
+export const siteUrl = "https://sri-kanth-v.vercel.app";
+
 export const siteProfile = {
   name: "Sri Kanth V",
   location: "Doddaballapura, Karnataka",
@@ -46,6 +60,7 @@ export const siteProfile = {
     "B.E. graduate in Artificial Intelligence & Machine Learning from SJC Institute of Technology (2022–2026). I enjoy turning data into clarity and building thoughtful, practical software.",
   portraitSrc: "/assesta/SRI.jpeg",
   portraitAlt: "Portrait of Sri Kanth V",
+  resumeUrl: "/resume.pdf",
   aboutParagraphs: [
     "My work sits at the intersection of Data Analytics, Applied AI/ML, and Full-Stack Engineering. Whether structuring raw datasets into clear decision dashboards or shipping end-to-end web applications, I care deeply about reliability, simplicity, and real-world usefulness.",
     "I approach every system with patience and precision—favoring clean architecture, readable code, and interfaces that respect the people using them.",
@@ -77,12 +92,27 @@ export const skills: SkillItem[] = [
   { name: "Machine Learning", category: "AI & ML" },
 ];
 
+export const projectCategories: Array<"All" | ProjectCategory> = [
+  "All",
+  "AI/ML",
+  "Data Analytics",
+  "Web",
+];
+
 export const projects: ProjectItem[] = [
   {
     id: "bharatagri-360",
     title: "BharatAgri 360",
+    categories: ["Data Analytics"],
     description:
       "Karnataka agricultural analytics dashboard built with Power BI, Power Query, and DAX across crop production, APMC prices, and rainfall datasets.",
+    overview:
+      "An end-to-end agricultural intelligence dashboard unifying multi-year Karnataka crop yield, APMC market pricing, and district-level rainfall records into an interactive analytical view.",
+    highlights: [
+      "Cleaned and modeled multi-source agricultural datasets with Power Query.",
+      "Authored custom DAX measures for seasonal yield comparisons and price variance.",
+      "Designed executive drill-downs across districts, crops, and market trends.",
+    ],
     tags: ["Power BI", "Power Query", "DAX", "Data Analytics"],
     githubUrl: "https://github.com/Srikanth28202",
     liveUrl: "",
@@ -91,8 +121,16 @@ export const projects: ProjectItem[] = [
   {
     id: "my-ai-class",
     title: "MY AI CLASS",
+    categories: ["AI/ML", "Web"],
     description:
       "Autonomous AI-powered virtual classroom integrating multiple LLM APIs for personalized lessons, slides, and interactive Q&A.",
+    overview:
+      "An interactive virtual learning environment where autonomous AI workflows adapt lesson pacing, generate structured slides, and respond to student questions in real time.",
+    highlights: [
+      "Orchestrated multiple LLM APIs for curriculum generation and Q&A handling.",
+      "Structured dynamic slide synthesis tailored to learner level and topic.",
+      "Built a clean web interface focused on distraction-free study sessions.",
+    ],
     tags: ["LLM APIs", "Python", "Next.js", "EdTech"],
     githubUrl: "https://github.com/Srikanth28202",
     liveUrl: "",
@@ -101,18 +139,83 @@ export const projects: ProjectItem[] = [
   {
     id: "multilingual-voice-agent",
     title: "Multilingual Voice Agent",
+    categories: ["AI/ML"],
     description:
       "Real-time multilingual voice application combining Speech-to-Text, contextual translation, and natural Text-to-Speech synthesis.",
+    overview:
+      "A low-latency conversational voice pipeline enabling natural cross-language dialogue by connecting automatic speech recognition, translation, and speech synthesis.",
+    highlights: [
+      "Integrated Speech-to-Text, translation, and Text-to-Speech in a unified pipeline.",
+      "Built FastAPI backend endpoints for responsive audio streaming and processing.",
+      "Focused on clear conversational turn-taking across multiple spoken languages.",
+    ],
     tags: ["Speech-to-Text", "Translation", "Text-to-Speech", "FastAPI"],
     githubUrl: "https://github.com/Srikanth28202",
     liveUrl: "",
+    year: "2025",
+  },
+  {
+    id: "weather-pattern-prediction",
+    title: "Weather Pattern Prediction",
+    categories: ["AI/ML", "Data Analytics"],
+    description:
+      "Time series forecasting model built with SARIMA to analyze seasonal trends and predict future weather patterns against baseline models.",
+    overview:
+      "A statistical time-series forecasting study analyzing historical meteorological observations, seasonal decomposition, and stationarity to project future weather behavior.",
+    highlights: [
+      "Applied seasonal decomposition and stationarity diagnostics on historical series.",
+      "Tuned SARIMA parameters and benchmarked forecasts against baseline models.",
+      "Evaluated error metrics and visualized multi-horizon confidence intervals.",
+    ],
+    tags: ["Python", "Pandas", "Statsmodels", "Scikit-learn"],
+    githubUrl: "https://github.com/Srikanth28202",
+    liveUrl: "",
+    year: "2025",
+  },
+  {
+    id: "nagaraseva-com",
+    title: "Nagaraseva.com",
+    categories: ["Web"],
+    description:
+      "Web development and digital solutions supporting municipal services and user experience for Doddaballapura Municipality (via Tattvasphere Technologies LLP).",
+    overview:
+      "A civic-focused web platform developed with Tattvasphere Technologies LLP to streamline digital access to municipal information and citizen service workflows for Doddaballapura Municipality.",
+    highlights: [
+      "Delivered responsive, accessible interfaces tailored for everyday civic users.",
+      "Structured municipal service pages for clear navigation and fast loading.",
+      "Collaborated on production deployment and maintainability standards.",
+    ],
+    tags: ["Web Development", "Full-Stack"],
+    githubUrl: "",
+    liveUrl: "https://nagaraseva.com",
+    year: "2025",
+  },
+  {
+    id: "keccta-in",
+    title: "KECCTA.in",
+    categories: ["Web"],
+    description:
+      "Next.js website optimization resolving sitemap issues, canonical URLs, and technical SEO elements for Google Search indexing.",
+    overview:
+      "A focused technical SEO and Next.js engineering engagement aimed at ensuring clean crawlability, proper canonicalization, and reliable search engine indexing.",
+    highlights: [
+      "Resolved XML sitemap generation and route discovery issues in Next.js.",
+      "Standardized canonical URLs, metadata tags, and robots directives.",
+      "Improved overall search indexing readiness and technical site health.",
+    ],
+    tags: ["Next.js", "React.js", "Technical SEO"],
+    githubUrl: "",
+    liveUrl: "https://keccta.in",
     year: "2025",
   },
   // Add future projects below using the ProjectItem shape:
   // {
   //   id: "project-slug",
   //   title: "Project Title",
+  //   categories: ["AI/ML"],
   //   description: "Two-line summary of the problem solved and architecture.",
+  //   overview: "Detailed context for the modal view.",
+  //   highlights: ["Key outcome 1", "Key outcome 2"],
   //   tags: ["Tech 1", "Tech 2"],
   //   githubUrl: "https://github.com/Srikanth28202/...",
   //   liveUrl: "https://...",
@@ -171,6 +274,30 @@ export const journey: TimelineItem[] = [
     category: "education",
   },
   // Append future academic milestones, fellowships, or career chapters here.
+];
+
+export const leadership: LeadershipItem[] = [
+  {
+    id: "class-representative",
+    title: "Class Representative (4 Years)",
+    organization: "SJC Institute of Technology",
+    summary:
+      "Represented the AI & ML cohort across four academic years, bridging communication between faculty and students.",
+  },
+  {
+    id: "placement-coordinator",
+    title: "Placement Coordinator",
+    organization: "SJC Institute of Technology",
+    summary:
+      "Assisted campus recruitment drives, employer logistics, and student coordination during placement cycles.",
+  },
+  {
+    id: "technical-trainer",
+    title: "Technical Trainer",
+    organization: "Artsy Technologies & Peer Mentorship",
+    summary:
+      "Mentored interns and learners in programming fundamentals, AI/ML workflows, and practical software implementation.",
+  },
 ];
 
 export const certifications: CertificationItem[] = [

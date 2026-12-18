@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowDownRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowDownRight, FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { siteProfile } from "@/data/portfolioData";
 
 export function Hero() {
@@ -49,7 +49,7 @@ export function Hero() {
             </a>
           </div>
 
-          <div className="mt-8 flex items-center gap-5 pt-1">
+          <div className="mt-8 flex flex-wrap items-center gap-5 pt-1">
             <a
               href={siteProfile.socials.linkedin}
               target="_blank"
@@ -79,6 +79,17 @@ export function Hero() {
             >
               <Mail className="h-4 w-4" strokeWidth={1.75} />
               <span>Email</span>
+            </a>
+
+            <a
+              href={siteProfile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Resume PDF"
+              className="inline-flex items-center gap-1.5 text-sm text-[#4B5563] transition-colors hover:text-[#3B5B6B]"
+            >
+              <FileText className="h-4 w-4" strokeWidth={1.75} />
+              <span>Resume</span>
             </a>
           </div>
         </motion.div>
