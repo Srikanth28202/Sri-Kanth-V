@@ -45,7 +45,7 @@ export function Projects() {
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#3B5B6B] uppercase">
+              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
                 Selected Work
               </p>
               <h2 className="mt-2 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-4xl">
@@ -74,8 +74,8 @@ export function Projects() {
                   onClick={() => setActiveCategory(category)}
                   className={`rounded-full px-4 py-1.5 font-mono text-[12px] font-medium tracking-[0.03em] transition-all duration-200 ${
                     isActive
-                      ? "bg-[#111827] text-white"
-                      : "border border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#3B5B6B]/50 hover:text-[#111827]"
+                      ? "bg-[#1E3A5F] text-white"
+                      : "border border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#1E3A5F]/50 hover:text-[#111827]"
                   }`}
                 >
                   {category}
@@ -98,7 +98,7 @@ export function Projects() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 8 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex h-full flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3B5B6B]/45 hover:shadow-[0_12px_30px_-20px_rgba(17,24,39,0.2)]"
+                className="group flex h-full flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1E3A5F]/45 hover:shadow-[0_12px_30px_-20px_rgba(17,24,39,0.2)]"
               >
                 <button
                   type="button"
@@ -106,7 +106,7 @@ export function Projects() {
                   className="flex flex-1 cursor-pointer flex-col text-left focus:outline-none"
                 >
                   <div className="flex w-full items-start justify-between gap-3">
-                    <span className="font-mono text-[12px] font-medium tracking-[0.06em] text-[#3B5B6B] uppercase">
+                    <span className="font-mono text-[12px] font-medium tracking-[0.06em] text-[#1E3A5F] uppercase">
                       {project.categories.join(" · ")}
                     </span>
                     {project.year && (
@@ -116,7 +116,7 @@ export function Projects() {
                     )}
                   </div>
 
-                  <h3 className="mt-2 font-serif text-2xl leading-[1.05] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#3B5B6B]">
+                  <h3 className="mt-2 font-serif text-2xl leading-[1.05] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#1E3A5F]">
                     {project.title}
                   </h3>
 
@@ -143,7 +143,7 @@ export function Projects() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#111827] transition-colors hover:text-[#3B5B6B]"
+                        className="inline-flex items-center gap-1.5 text-[#111827] transition-colors hover:text-[#1E3A5F]"
                       >
                         <Github className="h-3.5 w-3.5" strokeWidth={1.75} />
                         <span>GitHub</span>
@@ -160,7 +160,7 @@ export function Projects() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#3B5B6B] transition-colors hover:text-[#111827]"
+                        className="inline-flex items-center gap-1 text-[#1E3A5F] transition-colors hover:text-[#111827]"
                       >
                         <span>Live</span>
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -213,7 +213,7 @@ export function Projects() {
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#3B5B6B] uppercase">
+                  <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
                     {selectedProject.categories.join(" · ")}
                     {selectedProject.year ? ` · ${selectedProject.year}` : ""}
                   </p>
@@ -229,7 +229,7 @@ export function Projects() {
                   type="button"
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close project details"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#4B5563] transition-colors hover:border-[#3B5B6B]/50 hover:text-[#111827]"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#4B5563] transition-colors hover:border-[#1E3A5F]/50 hover:text-[#111827]"
                 >
                   <X className="h-4 w-4" strokeWidth={1.75} />
                 </button>
@@ -256,7 +256,7 @@ export function Projects() {
                         className="flex items-start gap-2.5 font-sans text-[16px] leading-[1.6] text-[#4B5563]"
                       >
                         <CheckCircle2
-                          className="mt-1 h-4 w-4 shrink-0 text-[#3B5B6B]"
+                          className="mt-1 h-4 w-4 shrink-0 text-[#1E3A5F]"
                           strokeWidth={1.75}
                         />
                         <span>{highlight}</span>
@@ -288,7 +288,7 @@ export function Projects() {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1F2937]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#1E3A5F]"
                   >
                     <Github className="h-3.5 w-3.5" strokeWidth={1.75} />
                     <span>View on GitHub</span>
@@ -305,7 +305,7 @@ export function Projects() {
                     href={selectedProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#3B5B6B] transition-colors hover:border-[#3B5B6B] hover:text-[#111827]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#1E3A5F] transition-colors hover:border-[#1E3A5F] hover:text-[#111827]"
                   >
                     <span>Live Demo</span>
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />

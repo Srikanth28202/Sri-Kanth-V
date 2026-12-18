@@ -10,7 +10,7 @@ export function About() {
         <Reveal>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-4">
-              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#3B5B6B] uppercase">
+              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
                 About & Core Focus
               </p>
               <h2 className="mt-3 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-4xl">
@@ -36,7 +36,7 @@ export function About() {
                   {skills.map((skill) => (
                     <span
                       key={skill.name}
-                      className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.02em] text-[#111827] transition-colors duration-200 hover:border-[#3B5B6B]/50 hover:text-[#3B5B6B]"
+                      className="inline-flex items-center rounded-full border border-[#E5E7EB] bg-white px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.02em] text-[#111827] transition-colors duration-200 hover:border-[#1E3A5F]/50 hover:text-[#1E3A5F]"
                     >
                       {skill.name}
                     </span>

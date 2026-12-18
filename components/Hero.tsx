@@ -33,9 +33,17 @@ export function Hero() {
           className="lg:col-span-7"
         >
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white/90 px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.03em] text-[#4B5563]">
-            <MapPin className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />
-            <span>
-              {siteProfile.location} · {siteProfile.availability}
+            <MapPin className="h-3.5 w-3.5 text-[#1E3A5F]" strokeWidth={1.75} />
+            <span>{siteProfile.location}</span>
+            <span aria-hidden="true" className="text-[#D1D5DB]">
+              ·
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#111827]">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[#10B981]"
+              />
+              <span>{siteProfile.availability}</span>
             </span>
           </div>
 
@@ -43,7 +51,7 @@ export function Hero() {
             {siteProfile.name}
           </h1>
 
-          <p className="mt-4 font-sans text-base font-medium tracking-tight text-[#3B5B6B] sm:text-lg">
+          <p className="mt-4 font-sans text-base font-medium tracking-tight text-[#1E3A5F] sm:text-lg">
             {siteProfile.roleLine}
           </p>
 
@@ -56,7 +64,7 @@ export function Hero() {
             {heroStats.map((stat) => (
               <div
                 key={stat.value}
-                className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 transition-colors duration-200 hover:border-[#3B5B6B]/40"
+                className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 transition-colors duration-200 hover:border-[#1E3A5F]/40"
               >
                 <p className="font-mono text-[12px] font-semibold tracking-[0.02em] text-[#111827]">
                   {stat.value}
@@ -69,7 +77,7 @@ export function Hero() {
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <a
               href="#work"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#1F2937]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#1E3A5F]"
             >
               <span>Explore Work</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
@@ -77,7 +85,7 @@ export function Hero() {
 
             <a
               href="#contact"
-              className="inline-flex items-center rounded-lg border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-medium text-[#111827] transition-colors duration-200 hover:border-[#3B5B6B] hover:text-[#3B5B6B]"
+              className="inline-flex items-center rounded-lg border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-medium text-[#111827] transition-colors duration-200 hover:border-[#1E3A5F] hover:text-[#1E3A5F]"
             >
               Let&apos;s Connect
             </a>
@@ -89,7 +97,7 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="inline-flex items-center gap-1.5 text-sm text-[#4B5563] transition-colors hover:text-[#3B5B6B]"
+              className="inline-flex items-center gap-1.5 text-sm text-[#4B5563] transition-colors hover:text-[#1E3A5F]"
             >
               <Linkedin className="h-4 w-4" strokeWidth={1.75} />
               <span>LinkedIn</span>
@@ -100,7 +108,7 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="inline-flex items-center gap-1.5 text-sm text-[#4B5563] transition-colors hover:text-[#3B5B6B]"
+              className="inline-flex items-center gap-1.5 text-sm text-[#4B5563] transition-colors hover:text-[#1E3A5F]"
             >
               <Github className="h-4 w-4" strokeWidth={1.75} />
               <span>GitHub</span>
@@ -109,7 +117,7 @@ export function Hero() {
             <a
               href={`mailto:${siteProfile.email}`}
               aria-label="Email"
-              className="inline-flex items-center gap-1.5 text-sm text-[#4B5563] transition-colors hover:text-[#3B5B6B]"
+              className="inline-flex items-center gap-1.5 text-sm text-[#4B5563] transition-colors hover:text-[#1E3A5F]"
             >
               <Mail className="h-4 w-4" strokeWidth={1.75} />
               <span>Email</span>

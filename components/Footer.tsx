@@ -11,7 +11,7 @@ export function Footer() {
         <Reveal>
           <div className="flex flex-col justify-between gap-10 border-b border-[#E5E7EB] pb-14 md:flex-row md:items-end">
             <div>
-              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#3B5B6B] uppercase">
+              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
                 Contact
               </p>
               <h2 className="mt-2 font-serif text-4xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-5xl">
@@ -27,7 +27,7 @@ export function Footer() {
                 href={`mailto:${siteProfile.email}`}
                 className="inline-flex items-center gap-2 transition-colors hover:text-[#111827]"
               >
-                <Mail className="h-4 w-4 text-[#3B5B6B]" strokeWidth={1.75} />
+                <Mail className="h-4 w-4 text-[#1E3A5F]" strokeWidth={1.75} />
                 <span>{siteProfile.email}</span>
               </a>
 
@@ -35,7 +35,7 @@ export function Footer() {
                 href={`tel:${siteProfile.phone}`}
                 className="inline-flex items-center gap-2 transition-colors hover:text-[#111827]"
               >
-                <Phone className="h-4 w-4 text-[#3B5B6B]" strokeWidth={1.75} />
+                <Phone className="h-4 w-4 text-[#1E3A5F]" strokeWidth={1.75} />
                 <span>{siteProfile.phone}</span>
               </a>
 
@@ -45,7 +45,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 transition-colors hover:text-[#111827]"
               >
-                <Linkedin className="h-4 w-4 text-[#3B5B6B]" strokeWidth={1.75} />
+                <Linkedin className="h-4 w-4 text-[#1E3A5F]" strokeWidth={1.75} />
                 <span>LinkedIn</span>
               </a>
 
@@ -55,7 +55,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 transition-colors hover:text-[#111827]"
               >
-                <Github className="h-4 w-4 text-[#3B5B6B]" strokeWidth={1.75} />
+                <Github className="h-4 w-4 text-[#1E3A5F]" strokeWidth={1.75} />
                 <span>GitHub</span>
               </a>
             </div>

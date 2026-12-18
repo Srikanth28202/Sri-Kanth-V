@@ -11,7 +11,7 @@ export function Journey() {
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-4">
-            <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#3B5B6B] uppercase">
+            <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
               Experience & Journey
             </p>
             <h2 className="mt-2 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-4xl">
@@ -37,8 +37,8 @@ export function Journey() {
                       aria-hidden="true"
                       className={`absolute -left-[33px] top-1.5 h-2.5 w-2.5 rounded-full border-2 ${
                         isActive
-                          ? "border-[#3B5B6B] bg-[#3B5B6B]"
-                          : "border-[#3B5B6B] bg-[#FAF9F6]"
+                          ? "border-[#1E3A5F] bg-[#1E3A5F]"
+                          : "border-[#1E3A5F] bg-[#FAF9F6]"
                       }`}
                     />
 
@@ -51,7 +51,7 @@ export function Journey() {
                       </span>
                     </div>
 
-                    <p className="mt-1 font-sans text-sm font-medium text-[#3B5B6B]">
+                    <p className="mt-1 font-sans text-sm font-medium text-[#1E3A5F]">
                       {item.role}
                     </p>
 
@@ -79,7 +79,7 @@ export function Journey() {
             </ol>
 
             <Reveal delay={0.12} className="mt-12 border-t border-[#E5E7EB] pt-10">
-              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#3B5B6B] uppercase">
+              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
                 Leadership & Milestones
               </p>
 
@@ -87,12 +87,12 @@ export function Journey() {
                 {leadership.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-xl border border-[#E5E7EB] bg-white p-5 transition-colors duration-200 hover:border-[#3B5B6B]/45"
+                    className="rounded-xl border border-[#E5E7EB] bg-white p-5 transition-colors duration-200 hover:border-[#1E3A5F]/45"
                   >
                     <h3 className="font-serif text-lg leading-[1.05] tracking-[-0.02em] text-[#111827]">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 font-mono text-[12px] font-medium text-[#3B5B6B]">
+                    <p className="mt-1.5 font-mono text-[12px] font-medium text-[#1E3A5F]">
                       {item.organization}
                     </p>
                     <p className="mt-2.5 font-sans text-sm leading-[1.6] text-[#4B5563]">

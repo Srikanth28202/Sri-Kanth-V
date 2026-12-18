@@ -50,7 +50,7 @@ export function Certifications() {
         <Reveal>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#3B5B6B] uppercase">
+              <p className="font-mono text-[12px] font-medium tracking-[0.08em] text-[#1E3A5F] uppercase">
                 Credentials
               </p>
               <h2 className="mt-2 font-serif text-3xl leading-[1.05] tracking-[-0.02em] text-[#111827] sm:text-4xl">
@@ -87,7 +87,7 @@ export function Certifications() {
                         {cert.title}
                       </h3>
 
-                      <p className="mt-1.5 font-mono text-[12px] font-medium text-[#3B5B6B]">
+                      <p className="mt-1.5 font-mono text-[12px] font-medium text-[#1E3A5F]">
                         {cert.issuer}
                       </p>
 
@@ -108,7 +108,7 @@ export function Certifications() {
                   type="button"
                   disabled={!isInteractive}
                   onClick={() => isInteractive && setSelectedCert(cert)}
-                  className="group flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#3B5B6B]/45 hover:shadow-[0_12px_30px_-20px_rgba(17,24,39,0.2)] disabled:cursor-default disabled:hover:translate-y-0"
+                  className="group flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1E3A5F]/45 hover:shadow-[0_12px_30px_-20px_rgba(17,24,39,0.2)] disabled:cursor-default disabled:hover:translate-y-0"
                 >
                   <div className="w-full">
                     {isImage && cert.filePath ? (
@@ -124,7 +124,7 @@ export function Certifications() {
                     ) : (
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] text-[#3B5B6B]">
+                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] text-[#1E3A5F]">
                             {cert.fileType === "pdf" ? (
                               <FileText className="h-4 w-4" strokeWidth={1.75} />
                             ) : (
@@ -154,11 +154,11 @@ export function Certifications() {
                       </div>
                     )}
 
-                    <h3 className="mt-4 font-serif text-xl leading-[1.05] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#3B5B6B]">
+                    <h3 className="mt-4 font-serif text-xl leading-[1.05] tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#1E3A5F]">
                       {cert.title}
                     </h3>
 
-                    <p className="mt-1.5 font-mono text-[12px] font-medium text-[#3B5B6B]">
+                    <p className="mt-1.5 font-mono text-[12px] font-medium text-[#1E3A5F]">
                       {cert.issuer}
                     </p>
                   </div>
@@ -168,7 +168,7 @@ export function Certifications() {
                       Preview Certificate
                     </span>
                     <ArrowUpRight
-                      className="h-3.5 w-3.5 text-[#3B5B6B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="h-3.5 w-3.5 text-[#1E3A5F] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.75}
                     />
                   </div>
@@ -202,7 +202,7 @@ export function Certifications() {
             >
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E7EB] bg-white px-5 py-4 sm:px-6">
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[12px] font-medium text-[#3B5B6B]">
+                  <p className="font-mono text-[12px] font-medium text-[#1E3A5F]">
                     {selectedCert.issuer} · {selectedCert.date}
                   </p>
                   <h3
@@ -219,7 +219,7 @@ export function Certifications() {
                       href={selectedCert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hidden items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-1.5 text-xs font-medium text-[#4B5563] transition-colors hover:border-[#3B5B6B] hover:text-[#111827] sm:inline-flex"
+                      className="hidden items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-1.5 text-xs font-medium text-[#4B5563] transition-colors hover:border-[#1E3A5F] hover:text-[#111827] sm:inline-flex"
                     >
                       <span>Verify</span>
                       <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -230,7 +230,7 @@ export function Certifications() {
                     href={encodedSelectedPath}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1F2937]"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#1E3A5F]"
                   >
                     <span>Open Full</span>
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -241,7 +241,7 @@ export function Certifications() {
                     download
                     aria-label={`Download ${selectedCert.title}`}
                     title="Download"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#4B5563] transition-colors hover:border-[#3B5B6B]/50 hover:text-[#111827]"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#4B5563] transition-colors hover:border-[#1E3A5F]/50 hover:text-[#111827]"
                   >
                     <Download className="h-4 w-4" strokeWidth={1.75} />
                   </a>
@@ -250,7 +250,7 @@ export function Certifications() {
                     type="button"
                     onClick={() => setSelectedCert(null)}
                     aria-label="Close certificate preview"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#4B5563] transition-colors hover:border-[#3B5B6B]/50 hover:text-[#111827]"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#4B5563] transition-colors hover:border-[#1E3A5F]/50 hover:text-[#111827]"
                   >
                     <X className="h-4 w-4" strokeWidth={1.75} />
                   </button>
@@ -281,7 +281,7 @@ export function Certifications() {
                         href={encodedSelectedPath}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-[#3B5B6B] underline underline-offset-2 hover:text-[#111827]"
+                        className="font-medium text-[#1E3A5F] underline underline-offset-2 hover:text-[#111827]"
                       >
                         Open full PDF in a new tab
                       </a>

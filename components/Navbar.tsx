@@ -28,7 +28,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 sm:px-8">
         <a
           href="#"
-          className="font-serif text-xl tracking-[-0.02em] leading-[1.05] text-[#111827] transition-colors hover:text-[#3B5B6B]"
+          className="font-serif text-xl tracking-[-0.02em] leading-[1.05] text-[#111827] transition-colors hover:text-[#1E3A5F]"
         >
           {siteProfile.name}
         </a>
@@ -50,10 +50,10 @@ export function Navbar() {
             href={siteProfile.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.03em] text-[#111827] transition-colors duration-200 hover:border-[#3B5B6B] hover:text-[#3B5B6B] md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.03em] text-[#111827] transition-colors duration-200 hover:border-[#1E3A5F] hover:text-[#1E3A5F] md:inline-flex"
           >
             <span>Resume</span>
-            <ArrowDown className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />
+            <ArrowDown className="h-3.5 w-3.5 text-[#1E3A5F]" strokeWidth={1.75} />
           </a>
 
           <button
@@ -61,7 +61,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#111827] transition-colors hover:border-[#3B5B6B]/50 md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-[#111827] transition-colors hover:border-[#1E3A5F]/50 md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -89,10 +89,10 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.03em] text-[#111827] transition-colors hover:border-[#3B5B6B] hover:text-[#3B5B6B]"
+              className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-1.5 font-mono text-[12px] font-medium tracking-[0.03em] text-[#111827] transition-colors hover:border-[#1E3A5F] hover:text-[#1E3A5F]"
             >
               <span>Resume</span>
-              <ArrowDown className="h-3.5 w-3.5 text-[#3B5B6B]" strokeWidth={1.75} />
+              <ArrowDown className="h-3.5 w-3.5 text-[#1E3A5F]" strokeWidth={1.75} />
             </a>
           </div>
         </nav>
