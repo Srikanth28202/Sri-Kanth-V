@@ -176,6 +176,60 @@ export const projectCategories: Array<"All" | ProjectCategory> = [
 
 export const projects: ProjectItem[] = [
   {
+    id: "keccta-in",
+    title: "KECCTA.in – Chemistry Teachers Association Portal",
+    categories: ["Full-Stack Web"],
+    previewType: "browser",
+    previewLabel: "keccta.in",
+    description:
+      "Developed a professional web platform for a chemistry teachers' association, incorporating membership management, administrative functionality, and payment integration. Worked on technical SEO, sitemap configuration, and Google indexing.",
+    overview:
+      "A full-stack association portal built with Next.js and MongoDB featuring member onboarding, admin workflows, media storage, Razorpay payments, and clean technical SEO for Google Search indexing.",
+    highlights: [
+      "Built membership management and administrative workflows backed by MongoDB and Cloudinary.",
+      "Integrated Razorpay payment flows and deployed cleanly on Vercel.",
+      "Configured XML sitemaps, canonical metadata, and technical SEO for Google indexing.",
+    ],
+    tags: ["Next.js", "JavaScript", "MongoDB", "Cloudinary", "Razorpay", "Vercel"],
+    liveUrl: "https://keccta.in",
+  },
+  {
+    id: "realstart-in",
+    title: "RealStart.in – Real Estate Platform",
+    categories: ["Full-Stack Web"],
+    previewType: "browser",
+    previewLabel: "realstart.in",
+    description:
+      "Developed a real estate website focused on property buying and selling, helping users explore property listings and connect with real estate opportunities. Worked on website development and search engine optimization to improve online visibility.",
+    overview:
+      "A responsive real estate discovery platform enabling buyers and sellers to browse property listings while strengthening organic discoverability through technical and on-page SEO.",
+    highlights: [
+      "Designed and built responsive property browsing and inquiry experiences.",
+      "Structured property listings for clear navigation across desktop and mobile.",
+      "Implemented SEO improvements to strengthen search engine visibility.",
+    ],
+    tags: ["Web Development", "JavaScript", "SEO", "Responsive Design"],
+    liveUrl: "https://realstart.in",
+  },
+  {
+    id: "chitrakatha",
+    title: "Chitrakatha (ಚಿತ್ರಕಥಾ) – Storytelling Subscription Platform",
+    categories: ["Full-Stack Web"],
+    previewType: "browser",
+    previewLabel: "chitrakatha.club",
+    description:
+      "Developed a bilingual Kannada-English subscription platform offering curated storytelling and creative activity boxes, with subscription management, coupon functionality, and online payment integration.",
+    overview:
+      "A bilingual Kannada-English e-commerce and subscription platform built with Next.js and TypeScript for curated storytelling and creative activity boxes.",
+    highlights: [
+      "Built a responsive bilingual (Kannada & English) storefront with Next.js, TypeScript, and Tailwind CSS.",
+      "Implemented subscription management and promotional coupon workflows.",
+      "Integrated online checkout and payment processing with Razorpay.",
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Razorpay"],
+    liveUrl: "https://chitrakatha.club/",
+  },
+  {
     id: "smart-greenhouse-monitoring-system",
     title: "Smart Greenhouse Monitoring System",
     categories: ["AI & ML"],
@@ -190,6 +244,28 @@ export const projects: ProjectItem[] = [
       "Integrated image processing and machine learning models to detect leaf diseases.",
     ],
     tags: ["Python", "ESP32", "IoT", "Machine Learning", "Image Processing"],
+  },
+  {
+    id: "my-ai-class",
+    title: "MY AI CLASS – Autonomous AI-Powered Learning Platform",
+    categories: ["AI & ML"],
+    previewType: "nodes",
+    description:
+      "Developed an AI-powered virtual classroom integrating multiple LLM APIs, enabling users to connect and interact with different AI models as personalized learning assistants. Implemented AI-driven content generation for presentation slides, audio lessons, interactive Q&A sessions, and automated assessments for self-paced learning.",
+    overview:
+      "An autonomous virtual classroom unifying multiple LLM APIs so learners can study with tailored AI assistants, generated slide decks, audio lessons, interactive Q&A, and automated assessments.",
+    highlights: [
+      "Integrated multiple LLM APIs via REST APIs for flexible model selection and tutoring.",
+      "Engineered prompt workflows to generate structured slides, audio lessons, and quizzes.",
+      "Built interactive Q&A and automated assessment flows for self-paced learning.",
+    ],
+    tags: [
+      "LLM APIs",
+      "AI Integration",
+      "REST APIs",
+      "Prompt Engineering",
+      "AI-Powered Content Generation",
+    ],
   },
   {
     id: "multilingual-voice-agent",
@@ -231,46 +307,6 @@ export const projects: ProjectItem[] = [
     tags: ["Python", "Machine Learning", "SHAP", "Predictive Analytics", "NLP"],
   },
   {
-    id: "my-ai-class",
-    title: "MY AI CLASS – Autonomous AI-Powered Learning Platform",
-    categories: ["AI & ML"],
-    previewType: "nodes",
-    description:
-      "Developed an AI-powered virtual classroom integrating multiple LLM APIs, enabling users to connect and interact with different AI models as personalized learning assistants. Implemented AI-driven content generation for presentation slides, audio lessons, interactive Q&A sessions, and automated assessments for self-paced learning.",
-    overview:
-      "An autonomous virtual classroom unifying multiple LLM APIs so learners can study with tailored AI assistants, generated slide decks, audio lessons, interactive Q&A, and automated assessments.",
-    highlights: [
-      "Integrated multiple LLM APIs via REST APIs for flexible model selection and tutoring.",
-      "Engineered prompt workflows to generate structured slides, audio lessons, and quizzes.",
-      "Built interactive Q&A and automated assessment flows for self-paced learning.",
-    ],
-    tags: [
-      "LLM APIs",
-      "AI Integration",
-      "REST APIs",
-      "Prompt Engineering",
-      "AI-Powered Content Generation",
-    ],
-  },
-  {
-    id: "keccta-in",
-    title: "KECCTA.in – Chemistry Teachers Association Portal",
-    categories: ["Full-Stack Web"],
-    previewType: "browser",
-    previewLabel: "keccta.in",
-    description:
-      "Developed a professional web platform for a chemistry teachers' association, incorporating membership management, administrative functionality, and payment integration. Worked on technical SEO, sitemap configuration, and Google indexing.",
-    overview:
-      "A full-stack association portal built with Next.js and MongoDB featuring member onboarding, admin workflows, media storage, Razorpay payments, and clean technical SEO for Google Search indexing.",
-    highlights: [
-      "Built membership management and administrative workflows backed by MongoDB and Cloudinary.",
-      "Integrated Razorpay payment flows and deployed cleanly on Vercel.",
-      "Configured XML sitemaps, canonical metadata, and technical SEO for Google indexing.",
-    ],
-    tags: ["Next.js", "JavaScript", "MongoDB", "Cloudinary", "Razorpay", "Vercel"],
-    liveUrl: "https://keccta.in",
-  },
-  {
     id: "nagaraseva-com",
     title: "Nagaraseva.com – Municipal Services Platform",
     categories: ["Full-Stack Web"],
@@ -304,41 +340,6 @@ export const projects: ProjectItem[] = [
       "Streamlined lookup and record accuracy with database-backed storage.",
     ],
     tags: ["Web Technologies", "Database Management", "JavaScript"],
-  },
-  {
-    id: "chitrakatha",
-    title: "Chitrakatha (ಚಿತ್ರಕಥಾ) – Storytelling Subscription Platform",
-    categories: ["Full-Stack Web"],
-    previewType: "browser",
-    previewLabel: "chitrakatha.in",
-    description:
-      "Developed a bilingual Kannada-English subscription platform offering curated storytelling and creative activity boxes, with subscription management, coupon functionality, and online payment integration.",
-    overview:
-      "A bilingual Kannada-English e-commerce and subscription platform built with Next.js and TypeScript for curated storytelling and creative activity boxes.",
-    highlights: [
-      "Built a responsive bilingual (Kannada & English) storefront with Next.js, TypeScript, and Tailwind CSS.",
-      "Implemented subscription management and promotional coupon workflows.",
-      "Integrated online checkout and payment processing with Razorpay.",
-    ],
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Razorpay"],
-  },
-  {
-    id: "realstart-in",
-    title: "RealStart.in – Real Estate Platform",
-    categories: ["Full-Stack Web"],
-    previewType: "browser",
-    previewLabel: "realstart.in",
-    description:
-      "Developed a real estate website focused on property buying and selling, helping users explore property listings and connect with real estate opportunities. Worked on website development and search engine optimization to improve online visibility.",
-    overview:
-      "A responsive real estate discovery platform enabling buyers and sellers to browse property listings while strengthening organic discoverability through technical and on-page SEO.",
-    highlights: [
-      "Designed and built responsive property browsing and inquiry experiences.",
-      "Structured property listings for clear navigation across desktop and mobile.",
-      "Implemented SEO improvements to strengthen search engine visibility.",
-    ],
-    tags: ["Web Development", "JavaScript", "SEO", "Responsive Design"],
-    liveUrl: "https://realstart.in",
   },
   {
     id: "bharatagri-360",
